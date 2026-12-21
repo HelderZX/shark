@@ -2,44 +2,77 @@
 <html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Tutubarões</title>
+    <meta name="description" content="Curiosidades sobre tubarões: tamanho, profundidade, estado de conservação e factos surpreendentes de 18 espécies.">
+    <meta name="theme-color" content="#0b5b82">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
-  />
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <button type="button" id="btn-next" class="next">Próximo</button>
+    <header class="top">
+        <a class="brand" href="#">Tutubarões</a>
+        <div class="actions">
+            <button type="button" class="btn ghost" id="btn-all">Todos os tubarões</button>
+            <button type="button" class="btn go desk-only" id="btn-random">Surpreende-me</button>
         </div>
-        <div class="content animate__animated animate__fast">
-            <div class="name">
-                <h1 id="shark-name"></h1>
+    </header>
+
+    <main class="card" id="card" aria-live="polite">
+        <section class="art">
+            <div class="frame">
+                <img id="shark-drawing" src="" alt="">
+                <img id="shark-photo" alt="" hidden>
             </div>
-            <div class="description">
-                <p id="shark-curiosity"></p>
+            <button type="button" class="btn flip" id="btn-photo" aria-pressed="false">Ver foto</button>
+        </section>
+
+        <section class="info">
+            <h1 id="shark-name"></h1>
+            <p class="sci" id="shark-sci"></p>
+            <ul class="pills" id="shark-pills"></ul>
+            <div class="facts-box">
+                <div class="track" id="track" tabindex="0" aria-label="Curiosidades"></div>
+                <div class="nav">
+                    <button type="button" class="btn round" id="btn-prev" aria-label="Curiosidade anterior">‹</button>
+                    <span id="counter"></span>
+                    <button type="button" class="btn round" id="btn-next" aria-label="Curiosidade seguinte">›</button>
+                </div>
             </div>
-            <div class="main">
-                <div class="main-circle-hover">
-                </div>
-                <div class="main-circle ">
-                </div>
-                <div class="main-image">
-                    <img id="shark-image" src="#" alt="">
-                    <img id="shark-photo" src="#" alt="">
-                </div>
+
+            <dl class="facts">
+                <div><dt>Comprimento até</dt><dd id="shark-size"></dd></div>
+                <div><dt>Profundidade</dt><dd id="shark-depth"></dd></div>
+            </dl>
+
+            <div class="scale" aria-hidden="true">
+                <div class="row"><span id="scale-name"></span><i id="scale-shark"></i></div>
+                <div class="row"><span>Pessoa</span><i class="person" id="scale-person"></i></div>
             </div>
-        </div>
-        <footer>
-            <div class="wave"></div>
-            <div class="wave"></div>
-            <div class="wave"></div>
-        </footer>
+        </section>
+    </main>
+
+    <div class="bottom-bar">
+        <button type="button" class="btn go" id="btn-random-m">Surpreende-me</button>
     </div>
+
+    <footer>
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </footer>
+
+    <dialog id="all">
+        <div class="all-head">
+            <h2>Todos os tubarões</h2>
+            <button type="button" class="btn round" id="btn-close" aria-label="Fechar">×</button>
+        </div>
+        <ul class="all-list" id="all-list"></ul>
+    </dialog>
+
+    <script src="js/data.js"></script>
     <script src="js/index.js"></script>
 </body>
 </html>
