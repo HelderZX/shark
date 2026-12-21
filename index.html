@@ -3,9 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Tutubarões · Mergulha com 18 tubarões</title>
-    <meta name="description" content="Mergulha da superfície até mais de mil metros e conhece 18 tubarões à profundidade onde vivem: tamanho, estado de conservação e curiosidades.">
+    <title>Tutubarões · Mergulha com 30 tubarões</title>
+    <meta name="description" content="Mergulha da superfície até mais de mil metros e conhece 30 tubarões à profundidade onde vivem: tamanho, estado de conservação, curiosidades e um quiz.">
     <meta name="theme-color" content="#0b5b82">
+    <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/icone-180.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sharks.helderzx.com/">
+    <meta property="og:site_name" content="Tutubarões">
+    <meta property="og:title" content="Mergulha com 30 tubarões">
+    <meta property="og:description" content="Da superfície até mais de mil metros: cada tubarão à profundidade onde vive, com curiosidades, tamanhos e um quiz.">
+    <meta property="og:image" content="https://sharks.helderzx.com/img/partilha.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tutubarões: desenhos de tubarões no azul do mar">
+    <meta property="og:locale" content="pt_PT">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -34,7 +47,7 @@
 
     <main class="dive" id="dive">
         <section class="surface">
-            <h1>Mergulha com 18 tubarões</h1>
+            <h1>Mergulha com <span data-count>30</span> tubarões</h1>
             <p>Desce da superfície até mais de mil metros. Cada tubarão aparece à profundidade onde costuma andar, e quanto mais fundo, mais escuro fica.</p>
             <div class="surface-actions">
                 <button type="button" class="btn go" id="btn-start">Começar a descer</button>
@@ -50,7 +63,33 @@
 
         <section class="floor">
             <h2>Chegaste ao fundo</h2>
-            <p>18 tubarões, da superfície até aos mil metros. Escolhe um para ver a ficha completa.</p>
+            <p><span data-count>30</span> tubarões, da superfície até aos mil metros. Antes de voltares, testa o que aprendeste.</p>
+
+            <div class="quiz" id="quiz" aria-live="polite">
+                <div class="quiz-top">
+                    <span class="quiz-label">Verdadeiro ou falso?</span>
+                    <span class="quiz-count" id="quiz-count"></span>
+                </div>
+                <div class="quiz-dots" id="quiz-dots" aria-hidden="true"></div>
+                <p class="quiz-q" id="quiz-q"></p>
+                <div class="quiz-answers" id="quiz-answers">
+                    <button type="button" class="btn quiz-btn" id="quiz-true">Verdadeiro</button>
+                    <button type="button" class="btn quiz-btn" id="quiz-false">Falso</button>
+                </div>
+                <div class="quiz-result" id="quiz-result" hidden>
+                    <p id="quiz-explain"></p>
+                    <div class="quiz-actions">
+                        <a class="btn ghost" id="quiz-link" href="#" hidden>Ver a ficha</a>
+                        <button type="button" class="btn go" id="quiz-next">Próxima</button>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="floor-h">Do mais pequeno ao maior</h2>
+            <p>Todos à mesma escala, ao lado de uma pessoa.</p>
+            <ol class="sizes" id="sizes"></ol>
+
+            <h2 class="floor-h">Todos os tubarões</h2>
             <ul class="floor-list" id="floor-list"></ul>
             <button type="button" class="btn ghost" id="btn-top">Voltar à superfície ↑</button>
         </section>

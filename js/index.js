@@ -6,7 +6,7 @@ const IUCN = {
     CR: "Criticamente em perigo",
 };
 const PERSON = 1.7; // metros, para a comparação de tamanho
-const GLOW = ["tubarao-lanterna-anao", "tubarao-charuto"]; // tubarões que produzem luz própria
+const GLOW = ["tubarao-lanterna-anao", "tubarao-charuto", "lixinha-da-fundura"]; // tubarões que produzem luz própria
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const $ = (id) => document.getElementById(id);
@@ -50,6 +50,132 @@ function pillsFor(shark, withHabitat) {
         li.style.setProperty("--i", i);
         return li;
     });
+}
+
+/* ---------- Comparador de tamanhos ---------- */
+
+// Todos à mesma escala: o maior ocupa a largura toda, uma pessoa entra na fila como referência.
+function buildSizes() {
+    const max = Math.max(...SHARKS.map((s) => s.tamanho));
+    const rows = [...SHARKS, { pessoa: true, tamanho: PERSON, nome: "Uma pessoa" }].sort((a, b) => a.tamanho - b.tamanho);
+    $("sizes").replaceChildren(
+        ...rows.map((s, i) => {
+            const li = el("li", s.pessoa ? "person" : "");
+            li.style.setProperty("--w", ((s.tamanho / max) * 100).toFixed(2) + "%");
+            li.style.setProperty("--i", i);
+            const label = s.pessoa ? el("span", "size-name", s.nome) : el("a", "size-name", s.nome);
+            if (!s.pessoa) label.href = "#" + s.id;
+            const lane = el("span", "size-lane");
+            const fig = el("i", "size-fig");
+            if (!s.pessoa) fig.style.setProperty("--src", maskUrl(s.desenho));
+            lane.append(fig, el("b", "", length(s.tamanho).replace(".", ",")));
+            li.append(label, lane);
+            return li;
+        })
+    );
+    const list = $("sizes");
+    if (reduceMotion.matches || !("IntersectionObserver" in window)) return list.classList.add("in");
+    new IntersectionObserver((entries, obs) => {
+        if (entries[0].isIntersecting) {
+            list.classList.add("in");
+            obs.disconnect();
+        }
+    }, { threshold: 0.15 }).observe(list);
+}
+
+/* ---------- Quiz ---------- */
+
+const QUIZ = [
+    { q: "O tubarão-baleia caça focas.", v: false, e: "Filtra plâncton, ovas e peixes pequenos. O maior peixe do mundo come das coisas mais pequenas do mar.", id: "tubarao-baleia" },
+    { q: "Há tubarões nos oceanos há mais tempo do que há árvores em terra.", v: true, e: "Os primeiros tubarões têm cerca de 450 milhões de anos; as primeiras árvores, uns 385 milhões." },
+    { q: "A maioria dos tubarões põe ovos.", v: false, e: "Cerca de dois terços dão à luz crias vivas. Os que põem ovos, como a pata-roxa, deixam-nos numa cápsula presa às algas.", id: "pata-roxa" },
+    { q: "Alguns tubarões produzem a sua própria luz.", v: true, e: "O tubarão-lanterna-anão, a lixinha-da-fundura e o tubarão-charuto brilham na barriga para não fazerem sombra vistos de baixo.", id: "tubarao-lanterna-anao" },
+    { q: "O tubarão-da-gronelândia pode viver mais de 300 anos.", v: true, e: "Estudos ao cristalino dos olhos apontam para 270 a 500 anos: o vertebrado com a vida mais longa que se conhece.", id: "tubarao-da-gronelandia" },
+    { q: "O tubarão-touro só vive no mar.", v: false, e: "Aguenta água doce e já foi visto milhares de quilómetros rio acima, no Amazonas e no Mississípi.", id: "tubarao-touro" },
+    { q: "O anequim é o tubarão mais rápido.", v: true, e: "Chega a uns 70 km/h em arranques curtos e dá saltos de vários metros fora de água.", id: "tubarao-anequim" },
+    { q: "Os tubarões têm ossos.", v: false, e: "O esqueleto é todo de cartilagem, mais leve e flexível do que o osso." },
+    { q: "Ao largo dos Açores há uma maternidade de tintureiras.", v: true, e: "Fêmeas grávidas e juvenis juntam-se nas águas açorianas: é uma das zonas de crescimento mais importantes do Atlântico Norte.", id: "tintureira" },
+    { q: "O tubarão-charuto alimenta-se sobretudo de carcaças.", v: false, e: "Morde animais vivos muito maiores do que ele, de atuns a golfinhos, e arranca-lhes um pedaço redondo de carne.", id: "tubarao-charuto" },
+    { q: "Há um tubarão que come ervas marinhas.", v: true, e: "O tubarão-cabeça-de-pá digere ervas marinhas, que chegam a ser mais de metade do que come.", id: "tubarao-cabeca-de-pa" },
+    { q: "O tubarão-anjo é uma raia.", v: false, e: "Parece achatado como uma raia, mas é um tubarão: as fendas das guelras ficam nos lados da cabeça, não por baixo.", id: "tubarao-anjo" },
+    { q: "O tubarão-lixa tem de nadar sempre para respirar.", v: false, e: "Bombeia água pelas guelras e passa o dia parado no fundo, muitas vezes em grupo.", id: "tubarao-lixa" },
+    { q: "No útero do tubarão-tigre-da-areia, as crias comem os irmãos.", v: true, e: "O primeiro embrião a crescer come os outros: de cada lado do útero nasce só um.", id: "tubarao-tigre-da-areia" },
+    { q: "O tubarão-boca-grande é conhecido desde a Antiguidade.", v: false, e: "Só foi descoberto em 1976, preso na âncora de um navio da Marinha americana no Havai.", id: "tubarao-boca-grande" },
+    { q: "Nas tintureiras, a pele das fêmeas é mais fina do que a dos machos.", v: false, e: "É mais grossa: os machos mordem-nas durante o acasalamento.", id: "tintureira" },
+].filter((item) => !item.id || byId[item.id]);
+const QUIZ_LEN = 5;
+const quiz = { items: [], at: 0, score: 0 };
+
+function startQuiz() {
+    quiz.items = [...QUIZ].sort(() => Math.random() - 0.5).slice(0, QUIZ_LEN);
+    quiz.at = 0;
+    quiz.score = 0;
+    $("quiz-dots").replaceChildren(...quiz.items.map(() => el("i")));
+    $("quiz").classList.remove("done");
+    showQuestion();
+}
+
+function showQuestion() {
+    const item = quiz.items[quiz.at];
+    const box = $("quiz");
+    box.classList.remove("right", "wrong");
+    $("quiz-count").textContent = "Pergunta " + (quiz.at + 1) + " de " + quiz.items.length;
+    $("quiz-q").textContent = item.q;
+    $("quiz-answers").hidden = false;
+    for (const b of $("quiz-answers").children) {
+        b.disabled = false;
+        b.classList.remove("picked");
+    }
+    $("quiz-result").hidden = true;
+    $("quiz-dots").children[quiz.at].classList.add("now");
+    box.classList.remove("swap");
+    void box.offsetWidth;
+    box.classList.add("swap");
+}
+
+function answer(value, button) {
+    const item = quiz.items[quiz.at];
+    const right = value === item.v;
+    if (right) quiz.score++;
+    for (const b of $("quiz-answers").children) b.disabled = true;
+    button.classList.add("picked");
+    const box = $("quiz");
+    box.classList.add(right ? "right" : "wrong");
+    const dot = $("quiz-dots").children[quiz.at];
+    dot.classList.remove("now");
+    dot.classList.add(right ? "ok" : "no");
+    $("quiz-explain").replaceChildren(
+        el("b", "", (right ? "Certo. " : "Não. ") + (item.v ? "É verdade." : "É falso.")),
+        " " + item.e
+    );
+    const link = $("quiz-link");
+    link.hidden = !item.id;
+    if (item.id) {
+        link.href = "#" + item.id;
+        link.textContent = "Ver a ficha: " + byId[item.id].nome;
+    }
+    $("quiz-next").textContent = quiz.at + 1 < quiz.items.length ? "Próxima" : "Ver resultado";
+    $("quiz-result").hidden = false;
+}
+
+function nextQuestion() {
+    if (quiz.at + 1 < quiz.items.length) {
+        quiz.at++;
+        return showQuestion();
+    }
+    const box = $("quiz");
+    box.classList.remove("right", "wrong");
+    box.classList.add("done");
+    const n = quiz.items.length;
+    $("quiz-count").textContent = "Resultado";
+    $("quiz-q").textContent = quiz.score + " em " + n + (quiz.score === n ? ". Sabes tudo de tubarões." : quiz.score >= n - 2 ? ". Nada mal." : ". O mar ainda tem segredos para ti.");
+    $("quiz-answers").hidden = true;
+    $("quiz-explain").textContent = "Há " + QUIZ.length + " perguntas ao todo: cada jogo tira " + n + " ao acaso.";
+    $("quiz-link").hidden = true;
+    $("quiz-next").textContent = "Jogar outra vez";
+    box.classList.remove("swap");
+    void box.offsetWidth;
+    box.classList.add("swap");
 }
 
 /* ---------- Mergulho ---------- */
@@ -300,6 +426,7 @@ function render(shark) {
     photo.removeAttribute("src");
     photo.alt = "Fotografia: " + shark.nome;
     showPhoto(false, true);
+    $("btn-photo").hidden = !shark.foto;
 
     $("track").replaceChildren(...shark.curiosidades.map((text) => el("p", "", text)));
     $("track").scrollLeft = 0;
@@ -556,6 +683,9 @@ $("brand").addEventListener("click", (e) => {
     window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
 });
 
+$("quiz-true").addEventListener("click", (e) => answer(true, e.currentTarget));
+$("quiz-false").addEventListener("click", (e) => answer(false, e.currentTarget));
+$("quiz-next").addEventListener("click", () => ($("quiz").classList.contains("done") ? startQuiz() : nextQuestion()));
 $("btn-photo").addEventListener("click", () => showPhoto(!$("frame").classList.contains("photo")));
 $("btn-prev").addEventListener("click", () => goTo(index() - 1));
 $("btn-next").addEventListener("click", () => goTo(index() + 1));
@@ -581,6 +711,9 @@ document.addEventListener("keydown", (e) => {
 });
 
 window.addEventListener("hashchange", route);
+for (const node of document.querySelectorAll("[data-count]")) node.textContent = SHARKS.length;
 buildDive();
+buildSizes();
+startQuiz();
 route();
 onScroll();
