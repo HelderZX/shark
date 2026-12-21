@@ -226,38 +226,12 @@ img {
     font: 800 22px Archivo, Inter, sans-serif;
     color: #fff;
     text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    flex: none;
+    display: inline-block;
     transition: transform 0.3s var(--ease-spring);
 }
 
-.brand-mark {
-    width: 38px;
-    height: 38px;
-    flex: none;
-    border-radius: 9px;
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
-    transition: transform 0.4s var(--ease-spring);
-}
-
-.brand-mark path:nth-of-type(2) {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    transition: transform 0.45s var(--ease-spring);
-}
-
-.brand:hover .brand-mark {
-    transform: rotate(-6deg) scale(1.06);
-}
-
-.brand:hover .brand-mark path:nth-of-type(2) {
-    transform: translateY(-5px);
-}
-
-.brand:active .brand-mark {
-    transform: scale(0.92);
+.brand:hover {
+    transform: rotate(-3deg) scale(1.04);
 }
 
 .actions {
@@ -1694,12 +1668,6 @@ body.locked {
 
     .track p {
         font-size: 17px;
-    }
-
-    .brand-mark {
-        width: 32px;
-        height: 32px;
-        border-radius: 8px;
     }
 
     .sizes {
