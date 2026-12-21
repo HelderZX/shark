@@ -2,6 +2,7 @@
 // profundidade: [mínima, máxima] habitual, em metros. uicn: LC, NT, VU, EN, CR ou null.
 // mergulho: profundidade típica onde costuma andar, em metros; ordena e posiciona o tubarão no mergulho da página inicial.
 // portugal: true se é visto em águas portuguesas. foto: null quando ainda não há fotografia.
+// credito: autor, licença e página de origem da fotografia (obrigatório nas licenças livres); null se desconhecido.
 const SHARKS = [
     {
         id: "tubarao-baleia",
@@ -165,6 +166,7 @@ const SHARKS = [
         habitat: "Costa, águas temperadas",
         desenho: "img/sharks/Great_White_Shark.svg",
         foto: "img/photos/Great_White_Shark.webp",
+        credito: { autor: "brendanboyd", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/252279056" },
         curiosidades: [
             "As fêmeas do tubarão-branco (Carcharodon carcharias) são maiores do que os machos e chegam a cerca de 6 metros.",
             "Tem o dorso cinzento e o ventre branco: visto de baixo, contra a luz, quase desaparece.",
@@ -453,7 +455,8 @@ const SHARKS = [
         portugal: false,
         habitat: "Mar frio e profundo, Atlântico Norte",
         desenho: "img/sharks/Greenland_Shark.svg",
-        foto: null,
+        foto: "img/photos/Greenland_Shark.webp",
+        credito: { autor: "Julien Savoie", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/248284702" },
         curiosidades: [
             "O tubarão-da-Gronelândia (Somniosus microcephalus) pode viver cerca de 400 anos: é o vertebrado mais longevo que se conhece. A idade foi calculada em 2016, a partir do cristalino dos olhos.",
             "Só atinge a idade adulta por volta dos 150 anos.",
@@ -477,7 +480,8 @@ const SHARKS = [
         portugal: true,
         habitat: "Talude continental, águas profundas",
         desenho: "img/sharks/Frilled_Shark.svg",
-        foto: null,
+        foto: "img/photos/Frilled_Shark.webp",
+        credito: { autor: "Duarte Frade", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/2707215" },
         curiosidades: [
             "O tubarão-cobra (Chlamydoselachus anguineus) parece uma enguia: tem o corpo comprido e fino, e a boca na ponta do focinho.",
             "Tem cerca de 300 dentes em forma de tridente, dispostos em 25 filas.",
@@ -501,7 +505,8 @@ const SHARKS = [
         portugal: true,
         habitat: "Talude continental, águas profundas",
         desenho: "img/sharks/Goblin_Shark.svg",
-        foto: null,
+        foto: "img/photos/Goblin_Shark.webp",
+        credito: { autor: "Ken Graham", licenca: "CC BY-NC", fonte: "https://www.inaturalist.org/observations/108078660" },
         curiosidades: [
             "Ao morder, a mandíbula do tubarão-duende (Mitsukurina owstoni) dispara para fora da boca, como uma fisga.",
             "O focinho é comprido e achatado como uma lâmina, e está cheio de poros que sentem a eletricidade das presas.",
@@ -523,7 +528,8 @@ const SHARKS = [
         portugal: true,
         habitat: "Fundos de areia e rocha, Atlântico e Mediterrâneo",
         desenho: "img/sharks/Small_Spotted_Catshark.svg",
-        foto: null,
+        foto: "img/photos/Small_Spotted_Catshark.webp",
+        credito: { autor: "Tony Gilbert", licenca: "CC BY-SA", fonte: "https://www.inaturalist.org/observations/304916996" },
         curiosidades: [
             "A pata-roxa (Scyliorhinus canicula) é um dos tubarões mais comuns da costa portuguesa.",
             "Mede normalmente entre 60 e 80 centímetros.",
@@ -546,7 +552,8 @@ const SHARKS = [
         portugal: true,
         habitat: "Talude continental, águas profundas",
         desenho: "img/sharks/Velvet_Belly_Lantern_Shark.svg",
-        foto: null,
+        foto: "img/photos/Velvet_Belly_Lantern_Shark.webp",
+        credito: { autor: "Viktor V. Grøtan", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/46026303" },
         curiosidades: [
             "A lixinha-da-fundura (Etmopterus spinax) é um pequeno tubarão-lanterna que vive ao largo da costa portuguesa.",
             "Mede normalmente cerca de 45 centímetros.",
@@ -570,7 +577,8 @@ const SHARKS = [
         portugal: true,
         habitat: "Fundos de areia, Atlântico e Mediterrâneo",
         desenho: "img/sharks/Angel_Shark.svg",
-        foto: null,
+        foto: "img/photos/Angel_Shark.webp",
+        credito: { autor: "Ben Jobson", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/148036284" },
         curiosidades: [
             "O tubarão-anjo (Squatina squatina) é espalmado como uma raia, mas é um tubarão: as fendas das guelras ficam dos lados, e não por baixo.",
             "Passa o dia enterrado na areia, só com os olhos de fora, à espera das presas.",
@@ -593,7 +601,8 @@ const SHARKS = [
         portugal: false,
         habitat: "Costa, recifes e naufrágios",
         desenho: "img/sharks/Sand_Tiger_Shark.svg",
-        foto: null,
+        foto: "img/photos/Sand_Tiger_Shark.webp",
+        credito: { autor: "Tom Heijnen", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/144321416" },
         curiosidades: [
             "Em Portugal chama-se mangona; noutros sítios, tubarão-tigre-da-areia (Carcharias taurus).",
             "Dentro da mãe, os embriões maiores comem os irmãos mais pequenos. Nascem só duas crias, uma de cada útero.",
@@ -616,7 +625,8 @@ const SHARKS = [
         portugal: false,
         habitat: "Baías e prados marinhos, Américas",
         desenho: "img/sharks/Bonnethead_Shark.svg",
-        foto: null,
+        foto: "img/photos/Bonnethead_Shark.webp",
+        credito: { autor: "Joe Ebel", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/262839874" },
         curiosidades: [
             "O tubarão-cabeça-de-pá (Sphyrna tiburo) é um dos mais pequenos tubarões-martelo: a cabeça é arredondada, em forma de pá.",
             "Foi o primeiro tubarão em que se provou ser omnívoro: digere boa parte das ervas marinhas que come.",
@@ -638,7 +648,8 @@ const SHARKS = [
         portugal: false,
         habitat: "Recifes de coral, norte da Austrália",
         desenho: "img/sharks/Epaulette_Shark.svg",
-        foto: null,
+        foto: "img/photos/Epaulette_Shark.webp",
+        credito: { autor: "Daniel Eisenhauer", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/320132323" },
         curiosidades: [
             "O tubarão-dragona (Hemiscyllium ocellatum) «anda» no fundo do recife, usando as barbatanas como pernas.",
             "Na maré baixa consegue passar de uma poça para outra, por cima do recife fora de água.",
@@ -660,7 +671,8 @@ const SHARKS = [
         portugal: false,
         habitat: "Florestas de algas e rochas, Pacífico Oriental",
         desenho: "img/sharks/Swell_Shark.svg",
-        foto: null,
+        foto: "img/photos/Swell_Shark.webp",
+        credito: { autor: "Matthew Inabinett", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/250874061" },
         curiosidades: [
             "Quando se sente ameaçado, o tubarão-inchado (Cephaloscyllium ventriosum) engole água até ficar com quase o dobro do tamanho e entala-se numa fenda para não ser puxado.",
             "Fora de água, consegue inchar engolindo ar.",
@@ -682,7 +694,8 @@ const SHARKS = [
         portugal: false,
         habitat: "Mar aberto, águas quentes",
         desenho: "img/sharks/Megamouth_Shark.svg",
-        foto: null,
+        foto: "img/photos/Megamouth_Shark.webp",
+        credito: { autor: "josdellherrera04", licenca: "CC BY-NC", fonte: "https://www.inaturalist.org/observations/245385505" },
         curiosidades: [
             "O tubarão-boca-grande (Megachasma pelagios) só foi descoberto em 1976, quando um ficou preso na âncora flutuante de um navio da Marinha dos EUA, ao largo do Havai.",
             "Conhecem-se só cerca de 300 registos em todo o mundo.",
@@ -704,7 +717,8 @@ const SHARKS = [
         portugal: false,
         habitat: "Fundos rochosos, sul da Austrália",
         desenho: "img/sharks/Port_Jackson_Shark.svg",
-        foto: null,
+        foto: "img/photos/Port_Jackson_Shark.webp",
+        credito: { autor: "Joanna Chen", licenca: "CC BY-SA", fonte: "https://www.inaturalist.org/observations/63629137" },
         curiosidades: [
             "O tubarão-de-Port-Jackson (Heterodontus portusjacksoni) põe ovos em espiral, como um saca-rolhas. A mãe enrosca-os nas fendas das rochas para não saírem do sítio.",
             "Tem dentes da frente pequenos e pontiagudos, e dentes de trás largos e lisos, para esmagar ouriços e conchas.",
