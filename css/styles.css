@@ -964,6 +964,50 @@ dialog[open] .all-list li {
     background: #e7f6fb;
 }
 
+.st-credit {
+    position: absolute;
+    left: 7%;
+    bottom: 7%;
+    max-width: 55%;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(3, 26, 40, 0.65);
+    color: #dff3fa;
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s 0.2s;
+}
+
+.st-credit:hover {
+    text-decoration: underline;
+}
+
+.st-media.photo .st-credit {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.credit {
+    display: block;
+    max-width: 52%;
+    margin: 12px 0 0 6%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 12px;
+    color: #9fd6e8;
+    text-decoration: none;
+}
+
+.credit:hover {
+    text-decoration: underline;
+}
+
 /* No computador, basta passar o rato pelo desenho */
 @media (hover: hover) {
     .st-media:hover .st-photo {
@@ -972,6 +1016,11 @@ dialog[open] .all-list li {
 
     .st-media:hover .drawing {
         opacity: 0;
+    }
+
+    .st-media:hover .st-credit {
+        opacity: 1;
+        pointer-events: auto;
     }
 }
 

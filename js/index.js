@@ -40,6 +40,8 @@ function nextRandom() {
     return deck.pop();
 }
 
+const creditText = (c) => "Foto: " + c.autor + " · " + c.licenca;
+
 function pillsFor(shark, withHabitat) {
     const pills = [];
     if (shark.portugal) pills.push(["pt", "Visto em Portugal"]);
@@ -247,6 +249,13 @@ function buildDive() {
                 btn.setAttribute("aria-pressed", String(on));
             });
             media.append(photo, btn);
+            if (shark.credito) {
+                const credit = el("a", "st-credit", creditText(shark.credito));
+                credit.href = shark.credito.fonte;
+                credit.target = "_blank";
+                credit.rel = "noopener";
+                media.append(credit);
+            }
         }
 
         station.append(media, text);
@@ -568,6 +577,12 @@ function showPhoto(on, instant) {
     }
     button.textContent = on ? "Ver desenho" : "Ver foto";
     button.setAttribute("aria-pressed", String(on));
+    const credit = $("shark-credit");
+    credit.hidden = !(on && current.credito);
+    if (current.credito) {
+        credit.textContent = creditText(current.credito);
+        credit.href = current.credito.fonte;
+    }
 }
 
 // Curiosidades
