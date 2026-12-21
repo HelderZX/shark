@@ -46,11 +46,12 @@ function nextRandom() {
 
 const creditText = (c) => "Foto: " + c.autor + " · " + c.licenca;
 
-function pillsFor(shark, withHabitat) {
+function pillsFor(shark, inSheet) {
     const pills = [];
     if (shark.portugal) pills.push(["pt", "Visto em Portugal"]);
-    if (shark.uicn) pills.push(["iucn-" + shark.uicn, "UICN: " + IUCN[shark.uicn]]);
-    if (withHabitat) pills.push(["", shark.habitat]);
+    // Na ficha o risco tem um quadro próprio, com a explicação de quem o avalia.
+    if (shark.uicn && !inSheet) pills.push(["iucn-" + shark.uicn, "Risco de extinção: " + IUCN[shark.uicn].toLowerCase()]);
+    if (inSheet) pills.push(["", shark.habitat]);
     return pills.map(([cls, text], i) => {
         const li = el("li", cls, text);
         li.style.setProperty("--i", i);
@@ -446,6 +447,10 @@ function render(shark) {
         min.toLocaleString("pt-PT") + "–" + metres(end ? max : Math.round(v / 10) * 10)
     );
 
+    $("risk").hidden = !shark.uicn;
+    $("shark-risk").textContent = IUCN[shark.uicn] ?? "";
+    $("shark-risk").className = "iucn-" + shark.uicn;
+
     // Barras de tamanho crescem a partir de zero.
     const top = Math.max(size, PERSON);
     $("scale-name").textContent = shark.nome;
@@ -527,8 +532,9 @@ function openSheet(shark) {
     returnFocus = document.activeElement;
     sheet.classList.remove("closing");
     document.querySelector(".scrim")?.remove();
-    render(shark);
+    // Mostrar antes de preencher: com a ficha escondida, o browser ignora a volta à primeira curiosidade.
     sheet.hidden = false;
+    render(shark);
     sheet.scrollTop = 0;
     document.body.classList.add("locked");
     $("rail").classList.add("away");
