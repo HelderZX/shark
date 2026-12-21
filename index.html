@@ -12,6 +12,11 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+    <div class="sea" aria-hidden="true">
+        <div class="rays"></div>
+        <div class="bubbles" id="bubbles"></div>
+    </div>
+
     <header class="top">
         <a class="brand" href="#">Tutubarões</a>
         <div class="actions">
@@ -22,9 +27,11 @@
 
     <main class="card" id="card" aria-live="polite">
         <section class="art">
-            <div class="frame">
-                <img id="shark-drawing" src="" alt="">
-                <img id="shark-photo" alt="" hidden>
+            <div class="frame" id="frame">
+                <div class="swim">
+                    <div class="drawing" id="shark-drawing" role="img"></div>
+                </div>
+                <img id="shark-photo" alt="">
             </div>
             <button type="button" class="btn flip" id="btn-photo" aria-pressed="false">Ver foto</button>
         </section>
