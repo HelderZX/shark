@@ -87,21 +87,21 @@ function buildSizes() {
 
 const QUIZ = [
     { q: "O tubarão-baleia caça focas.", v: false, e: "Filtra plâncton, ovas e peixes pequenos. O maior peixe do mundo come das coisas mais pequenas do mar.", id: "tubarao-baleia" },
-    { q: "Há tubarões nos oceanos há mais tempo do que há árvores em terra.", v: true, e: "Os primeiros tubarões têm cerca de 450 milhões de anos; as primeiras árvores, uns 385 milhões." },
-    { q: "A maioria dos tubarões põe ovos.", v: false, e: "Cerca de dois terços dão à luz crias vivas. Os que põem ovos, como a pata-roxa, deixam-nos numa cápsula presa às algas.", id: "pata-roxa" },
+    { q: "Há tubarões nos oceanos há mais tempo do que há árvores em terra.", v: true, e: "Os primeiros tubarões surgiram há mais de 420 milhões de anos; as primeiras árvores, só há uns 385 milhões." },
+    { q: "A maioria dos tubarões põe ovos.", v: false, e: "Cerca de 60% dão à luz crias vivas. Os que põem ovos, como a pata-roxa, deixam-nos numa cápsula presa às algas.", id: "pata-roxa" },
     { q: "Alguns tubarões produzem a sua própria luz.", v: true, e: "O tubarão-lanterna-anão, a lixinha-da-fundura e o tubarão-charuto brilham na barriga para não fazerem sombra vistos de baixo.", id: "tubarao-lanterna-anao" },
-    { q: "O tubarão-da-gronelândia pode viver mais de 300 anos.", v: true, e: "Estudos ao cristalino dos olhos apontam para 270 a 500 anos: o vertebrado com a vida mais longa que se conhece.", id: "tubarao-da-gronelandia" },
-    { q: "O tubarão-touro só vive no mar.", v: false, e: "Aguenta água doce e já foi visto milhares de quilómetros rio acima, no Amazonas e no Mississípi.", id: "tubarao-touro" },
-    { q: "O anequim é o tubarão mais rápido.", v: true, e: "Chega a uns 70 km/h em arranques curtos e dá saltos de vários metros fora de água.", id: "tubarao-anequim" },
+    { q: "O tubarão-da-gronelândia pode viver mais de 300 anos.", v: true, e: "A datação do cristalino dos olhos deu ao maior exemplar uns 392 anos (entre 272 e 512): o vertebrado mais longevo que se conhece.", id: "tubarao-da-gronelandia" },
+    { q: "O tubarão-touro só vive no mar.", v: false, e: "Aguenta água doce: já foi apanhado a uns 4000 km do mar no Amazonas e a mais de 1000 km no Mississípi.", id: "tubarao-touro" },
+    { q: "Já se mediu um anequim a nadar a 70 km/h.", v: false, e: "É o número que mais se repete, mas nunca foi medido. Com sensores, o recorde ronda os 18 km/h em arranques curtos. Mesmo assim, salta vários metros fora de água.", id: "tubarao-anequim" },
     { q: "Os tubarões têm ossos.", v: false, e: "O esqueleto é todo de cartilagem, mais leve e flexível do que o osso." },
-    { q: "Ao largo dos Açores há uma maternidade de tintureiras.", v: true, e: "Fêmeas grávidas e juvenis juntam-se nas águas açorianas: é uma das zonas de crescimento mais importantes do Atlântico Norte.", id: "tintureira" },
+    { q: "Ao largo dos Açores há uma maternidade de tintureiras.", v: true, e: "Os juvenis passam ali os primeiros anos, e os adultos voltam, provavelmente para acasalar e parir: é uma maternidade no meio do Atlântico Norte.", id: "tintureira" },
     { q: "O tubarão-charuto alimenta-se sobretudo de carcaças.", v: false, e: "Morde animais vivos muito maiores do que ele, de atuns a golfinhos, e arranca-lhes um pedaço redondo de carne.", id: "tubarao-charuto" },
     { q: "Há um tubarão que come ervas marinhas.", v: true, e: "O tubarão-cabeça-de-pá digere ervas marinhas, que chegam a ser mais de metade do que come.", id: "tubarao-cabeca-de-pa" },
     { q: "O tubarão-anjo é uma raia.", v: false, e: "Parece achatado como uma raia, mas é um tubarão: as fendas das guelras ficam nos lados da cabeça, não por baixo.", id: "tubarao-anjo" },
     { q: "O tubarão-lixa tem de nadar sempre para respirar.", v: false, e: "Bombeia água pelas guelras e passa o dia parado no fundo, muitas vezes em grupo.", id: "tubarao-lixa" },
-    { q: "No útero do tubarão-tigre-da-areia, as crias comem os irmãos.", v: true, e: "O primeiro embrião a crescer come os outros: de cada lado do útero nasce só um.", id: "tubarao-tigre-da-areia" },
-    { q: "O tubarão-boca-grande é conhecido desde a Antiguidade.", v: false, e: "Só foi descoberto em 1976, preso na âncora de um navio da Marinha americana no Havai.", id: "tubarao-boca-grande" },
-    { q: "Nas tintureiras, a pele das fêmeas é mais fina do que a dos machos.", v: false, e: "É mais grossa: os machos mordem-nas durante o acasalamento.", id: "tintureira" },
+    { q: "No útero da mangona, as crias comem os irmãos.", v: true, e: "O primeiro embrião a crescer come os outros: de cada lado do útero nasce só um.", id: "mangona" },
+    { q: "O tubarão-boca-grande é conhecido desde a Antiguidade.", v: false, e: "Só foi descoberto em 1976, enrolado na âncora flutuante de um navio da Marinha americana ao largo do Havai.", id: "tubarao-boca-grande" },
+    { q: "Nas tintureiras, a pele das fêmeas é mais fina do que a dos machos.", v: false, e: "É mais grossa, no dorso até três vezes mais: os machos mordem-nas durante o acasalamento.", id: "tintureira" },
 ].filter((item) => !item.id || byId[item.id]);
 const QUIZ_LEN = 5;
 const quiz = { items: [], at: 0, score: 0 };
@@ -265,7 +265,7 @@ function buildDive() {
             b.type = "button";
             b.title = s.nome;
             // Na régua sai o prefixo comum ("Tubarão-", "Tubarão-de-"), para os nomes caberem numa linha.
-            const short = s.nome.replace(/^Tubarão-(de-)?/, "").replace(/-/g, " ");
+            const short = s.nome.replace(/^Tubarão-(d[ae]-)?/, "").replace(/-/g, " ");
             b.append(el("span", "", short[0].toUpperCase() + short.slice(1)), el("small", "", metres(s.mergulho)));
             b.addEventListener("click", () => scrollToStation(stationEls[i]));
             li.append(b);
@@ -339,8 +339,14 @@ function onScroll() {
         if (s.getBoundingClientRect().top < center) index = i;
     });
     if (index !== activeIndex) {
-        [...$("rail-list").children].forEach((li, i) => li.classList.toggle("on", i === index));
+        const list = $("rail-list");
+        [...list.children].forEach((li, i) => li.classList.toggle("on", i === index));
         activeIndex = index;
+        // A régua não cabe toda no ecrã: desliza para manter o tubarão atual à vista.
+        const on = list.children[Math.max(0, index)];
+        if (on && list.scrollHeight > list.clientHeight) {
+            list.scrollTo({ top: on.offsetTop - list.clientHeight / 2, behavior: reduceMotion.matches ? "auto" : "smooth" });
+        }
     }
 }
 

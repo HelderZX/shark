@@ -223,15 +223,54 @@ img {
 }
 
 .brand {
-    font: 800 22px Archivo, Inter, sans-serif;
-    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
     text-decoration: none;
-    display: inline-block;
-    transition: transform 0.3s var(--ease-spring);
+    border-radius: 999px;
 }
 
-.brand:hover {
-    transform: rotate(-3deg) scale(1.04);
+.brand-mark {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22);
+    transition: transform 0.4s var(--ease-spring);
+}
+
+.brand-word {
+    height: 30px;
+    width: auto;
+}
+
+.brand .fin {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition: transform 0.5s var(--ease-spring);
+}
+
+.brand:hover .brand-mark {
+    transform: rotate(-8deg) scale(1.06);
+}
+
+.brand:hover .fin {
+    transform: translateY(-6px);
+}
+
+.brand:hover .water {
+    animation: brand-water 1.2s linear infinite;
+}
+
+.brand:active .brand-mark {
+    transform: scale(0.92);
+}
+
+@keyframes brand-water {
+    to {
+        transform: translateX(-23px);
+    }
 }
 
 .actions {
@@ -1367,7 +1406,7 @@ a.size-name:hover {
     position: fixed;
     z-index: 3;
     left: max(2vw, 12px);
-    top: 50%;
+    top: calc(50% + 36px);
     transform: translateY(-50%);
     width: 215px;
     display: none;
@@ -1396,10 +1435,20 @@ a.size-name:hover {
 }
 
 .rail ol {
+    position: relative;
     list-style: none;
     margin: 0;
     padding: 0 0 0 14px;
     border-left: 2px solid rgba(255, 255, 255, 0.18);
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+    scrollbar-width: none;
+    -webkit-mask: linear-gradient(transparent, #000 28px, #000 calc(100% - 28px), transparent);
+    mask: linear-gradient(transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+
+.rail ol::-webkit-scrollbar {
+    display: none;
 }
 
 .rail li button {
@@ -1658,6 +1707,15 @@ body.locked {
 
     .track p {
         font-size: 17px;
+    }
+
+    .brand-mark {
+        width: 34px;
+        height: 34px;
+    }
+
+    .brand-word {
+        height: 24px;
     }
 
     .sizes {
