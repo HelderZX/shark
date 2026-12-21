@@ -22,6 +22,10 @@ const metres = (n) => n.toLocaleString("pt-PT") + " m";
 const length = (m) => (m < 1 ? Math.round(m * 100) + " cm" : metres(m));
 // Endereço completo: um endereço relativo numa variável de CSS seria lido a partir da pasta css/.
 const maskUrl = (src) => 'url("' + new URL(src, location.href).href + '")';
+// Nas listas o contorno é fino demais para se ver: usa-se a silhueta cheia.
+const solid = (shark) => maskUrl(shark.desenho.replace("img/sharks/", "img/sharks/cheios/"));
+const TITLE = document.title;
+const plain = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/-/g, " ").toLowerCase();
 const roundDepth = (d) => (d < 50 ? Math.round(d) : d < 300 ? Math.round(d / 5) * 5 : Math.round(d / 10) * 10);
 
 let current = null;
@@ -69,7 +73,7 @@ function buildSizes() {
             if (!s.pessoa) label.href = "#" + s.id;
             const lane = el("span", "size-lane");
             const fig = el("i", "size-fig");
-            if (!s.pessoa) fig.style.setProperty("--src", maskUrl(s.desenho));
+            if (!s.pessoa) fig.style.setProperty("--src", solid(s));
             lane.append(fig, el("b", "", length(s.tamanho).replace(".", ",")));
             li.append(label, lane);
             return li;
@@ -121,7 +125,7 @@ function showQuestion() {
     const item = quiz.items[quiz.at];
     const box = $("quiz");
     box.classList.remove("right", "wrong");
-    $("quiz-count").textContent = "Pergunta " + (quiz.at + 1) + " de " + quiz.items.length;
+    $("quiz-count").textContent = quiz.at + 1 + " de " + quiz.items.length;
     $("quiz-q").textContent = item.q;
     $("quiz-answers").hidden = false;
     for (const b of $("quiz-answers").children) {
@@ -279,7 +283,7 @@ function buildDive() {
             const a = el("a");
             a.href = "#" + s.id;
             const icon = el("i");
-            icon.style.setProperty("--src", maskUrl(s.desenho));
+            icon.style.setProperty("--src", solid(s));
             const span = el("span", "", s.nome);
             span.append(el("small", "", "cerca de " + metres(s.mergulho)));
             a.append(icon, span);
@@ -320,10 +324,10 @@ function buildDive() {
     }
 }
 
-function scrollToStation(node) {
+function scrollToStation(node, instant) {
     if (!node) return;
     const top = node.getBoundingClientRect().top + window.scrollY - (innerHeight - node.offsetHeight) / 2;
-    window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion.matches ? "auto" : "smooth" });
+    window.scrollTo({ top: Math.max(0, top), behavior: instant || reduceMotion.matches ? "auto" : "smooth" });
 }
 
 // Profundidade no centro do ecrã: interpolada entre os elementos com profundidade conhecida.
@@ -360,6 +364,8 @@ function onScroll() {
     const p = Math.log10(1 + depth) / Math.log10(1001);
     $("night").style.opacity = Math.min(0.92, p * 0.95).toFixed(3);
     $("rays").style.opacity = Math.max(0, 1 - p * 1.6).toFixed(3);
+    $("bottom-bar").classList.toggle("away-from-top", window.scrollY > innerHeight * 0.8);
+    $("bottom-bar").classList.toggle("at-floor", document.querySelector(".floor").getBoundingClientRect().top < innerHeight / 2);
 
     // Tubarão atual na régua.
     const center = innerHeight / 2;
@@ -497,6 +503,21 @@ function show(shark) {
 }
 
 let returnFocus = null;
+// Tubarão aberto pela lista, ao acaso ou por endereço direto: ao fechar a ficha, o mergulho fica nele.
+// Aberto a partir do quiz ou dos tamanhos, fica-se onde se estava.
+let landing = null;
+let byKeyboard = false;
+document.addEventListener("keydown", () => (byKeyboard = true), true);
+document.addEventListener("pointerdown", () => (byKeyboard = false), true);
+function land() {
+    const node = landing && $("no-" + landing);
+    landing = null;
+    if (!node) return;
+    node.classList.remove("hidden");
+    scrollToStation(node, true);
+    returnFocus = byKeyboard ? node.querySelector("h2 a") : null;
+}
+
 function openSheet(shark) {
     const sheet = $("sheet");
     if (!sheet.hidden && !sheet.classList.contains("closing")) {
@@ -524,7 +545,8 @@ function openSheet(shark) {
 function closeSheet() {
     const sheet = $("sheet");
     if (sheet.hidden) return;
-    document.title = "Tutubarões · Mergulha com 18 tubarões";
+    document.title = TITLE;
+    land();
     const done = () => {
         sheet.hidden = true;
         sheet.classList.remove("closing");
@@ -558,7 +580,8 @@ function route() {
 
 function goRandom() {
     if (swapping) return;
-    location.hash = nextRandom();
+    landing = nextRandom();
+    location.hash = landing;
 }
 
 // Fotografia: abre num círculo a partir do botão; só é carregada quando se pede.
@@ -679,9 +702,14 @@ $("all-list").replaceChildren(
         a.href = "#" + s.id;
         a.dataset.id = s.id;
         const icon = el("i");
-        icon.style.setProperty("--src", maskUrl(s.desenho));
-        a.append(icon, el("span", "", s.nome));
-        a.addEventListener("click", () => closeList());
+        icon.style.setProperty("--src", solid(s));
+        const span = el("span", "", s.nome);
+        span.append(el("small", "", "cerca de " + metres(s.mergulho)));
+        a.append(icon, span);
+        a.addEventListener("click", () => {
+            landing = s.id;
+            closeList();
+        });
         li.append(a);
         return li;
     })
@@ -701,7 +729,54 @@ function closeList() {
     }, 200);
 }
 
-const openList = () => $("all").showModal();
+// Procura sem acentos nem hífenes, somada aos filtros ligados.
+const FILTERS = {
+    portugal: (s) => s.portugal,
+    perigo: (s) => s.uicn === "EN" || s.uicn === "CR",
+    fundo: (s) => s.mergulho >= 200,
+};
+function filterList() {
+    const words = plain($("all-search").value).split(" ").filter(Boolean);
+    const active = [...$("all-filters").children].filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => FILTERS[b.dataset.filter]);
+    let count = 0;
+    for (const a of $("all-list").querySelectorAll("a")) {
+        const shark = byId[a.dataset.id];
+        const name = plain(shark.nome + " " + shark.cientifico);
+        const ok = words.every((w) => name.includes(w)) && active.every((f) => f(shark));
+        a.parentElement.hidden = !ok;
+        if (ok) count++;
+    }
+    $("all-list").classList.add("still");
+    $("all-empty").textContent = count ? "" : "Nenhum tubarão corresponde. Tenta outro nome ou tira um filtro.";
+    $("all").scrollTop = 0;
+}
+$("all-search").addEventListener("input", filterList);
+$("all-filters").addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-filter]");
+    if (!chip) return;
+    chip.setAttribute("aria-pressed", String(chip.getAttribute("aria-pressed") !== "true"));
+    filterList();
+});
+
+// Abre sempre com a lista completa. No computador o cursor vai logo para a procura; no telemóvel não, para não abrir o teclado.
+function openList() {
+    $("all-search").value = "";
+    for (const chip of $("all-filters").children) chip.setAttribute("aria-pressed", "false");
+    filterList();
+    $("all-list").classList.remove("still");
+    $("all").showModal();
+    if (window.matchMedia("(hover: hover)").matches) $("all-search").focus();
+}
+
+// Atalhos para o quiz e para os tamanhos, sem atravessar o mergulho todo.
+for (const b of document.querySelectorAll("[data-jump]")) {
+    b.addEventListener("click", () => {
+        closeList();
+        const node = $(b.dataset.jump);
+        window.scrollTo({ top: node.getBoundingClientRect().top + window.scrollY - 100, behavior: "auto" });
+    });
+}
+
 $("btn-all").addEventListener("click", openList);
 $("btn-depth").addEventListener("click", openList);
 $("btn-close").addEventListener("click", closeList);
@@ -717,7 +792,7 @@ for (const id of ["btn-random", "btn-random-m", "btn-random-s"]) $(id).addEventL
 $("btn-back").addEventListener("click", backToDive);
 $("btn-start").addEventListener("click", () => scrollToStation(stationEls[0]));
 $("btn-deeper").addEventListener("click", goDeeper);
-$("btn-top").addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" }));
+for (const id of ["btn-top", "btn-up"]) $(id).addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" }));
 $("brand").addEventListener("click", (e) => {
     e.preventDefault();
     if (!$("sheet").hidden) backToDive();
@@ -756,5 +831,6 @@ for (const node of document.querySelectorAll("[data-count]")) node.textContent =
 buildDive();
 buildSizes();
 startQuiz();
+landing = decodeURIComponent(location.hash.slice(1));
 route();
 onScroll();
