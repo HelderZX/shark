@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f7ea6"/><stop offset="1" stop-color="#073650"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><path d="M14 44 C24 40 30 26 34 12 C38 22 44 34 52 44 Z" fill="#fff"/><path d="M6 46 Q14 42 22 46 T38 46 T54 46 T62 46" fill="none" stroke="#9fd6e8" stroke-width="3" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="im" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2bb3dd"/><stop offset=".55" stop-color="#0f7ea6"/><stop offset="1" stop-color="#073650"/></linearGradient>
+<clipPath id="ic"><circle cx="50" cy="50" r="50"/></clipPath></defs>
+<g clip-path="url(#ic)"><rect width="100" height="100" fill="url(#im)"/>
+<path d="M27 63 C38 59 45 47 48 35 C51 24 58 17 70 14 C63 24 61 44 73 63 Z" fill="#fff"/>
+<path d="M-5 62 Q6.5 55 18 62 T41 62 T64 62 T87 62 T110 62 V105 H-5 Z" fill="#073650" opacity=".55"/>
+<path d="M-5 62 Q6.5 55 18 62 T41 62 T64 62 T87 62 T110 62" fill="none" stroke="#bfefff" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M14 80 Q22 76 30 80 M58 86 Q66 82 74 86" fill="none" stroke="#9fd6e8" stroke-width="2.4" stroke-linecap="round" opacity=".6"/></g></svg>
