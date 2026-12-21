@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Tutubarões</title>
-    <meta name="description" content="Curiosidades sobre tubarões: tamanho, profundidade, estado de conservação e factos surpreendentes de 18 espécies.">
+    <title>Tutubarões · Mergulha com 18 tubarões</title>
+    <meta name="description" content="Mergulha da superfície até mais de mil metros e conhece 18 tubarões à profundidade onde vivem: tamanho, estado de conservação e curiosidades.">
     <meta name="theme-color" content="#0b5b82">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,63 +13,99 @@
 </head>
 <body>
     <div class="sea" aria-hidden="true">
-        <div class="rays"></div>
+        <div class="rays" id="rays"></div>
         <div class="bubbles" id="bubbles"></div>
+        <div class="night" id="night"></div>
     </div>
 
     <header class="top">
-        <a class="brand" href="#">Tutubarões</a>
+        <a class="brand" href="#" id="brand">Tutubarões</a>
         <div class="actions">
-            <button type="button" class="btn ghost" id="btn-all">Todos os tubarões</button>
+            <button type="button" class="btn ghost depth-pill" id="btn-depth" aria-label="Profundidade atual. Abrir a lista de tubarões"><span id="depth-now">0 m</span></button>
+            <button type="button" class="btn ghost desk-only" id="btn-all">Todos os tubarões</button>
             <button type="button" class="btn go desk-only" id="btn-random">Surpreende-me</button>
         </div>
     </header>
 
-    <main class="card" id="card" aria-live="polite">
-        <section class="art">
-            <div class="frame" id="frame">
-                <div class="swim">
-                    <div class="drawing" id="shark-drawing" role="img"></div>
-                </div>
-                <img id="shark-photo" alt="">
+    <nav class="rail" id="rail" aria-label="Profundidade">
+        <div class="rail-now"><span>Profundidade</span><b id="rail-depth">0 m</b></div>
+        <ol id="rail-list"></ol>
+    </nav>
+
+    <main class="dive" id="dive">
+        <section class="surface">
+            <h1>Mergulha com 18 tubarões</h1>
+            <p>Desce da superfície até mais de mil metros. Cada tubarão aparece à profundidade onde costuma andar, e quanto mais fundo, mais escuro fica.</p>
+            <div class="surface-actions">
+                <button type="button" class="btn go" id="btn-start">Começar a descer</button>
             </div>
-            <button type="button" class="btn flip" id="btn-photo" aria-pressed="false">Ver foto</button>
+            <div class="waves" aria-hidden="true">
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+            </div>
         </section>
 
-        <section class="info">
-            <h1 id="shark-name"></h1>
-            <p class="sci" id="shark-sci"></p>
-            <ul class="pills" id="shark-pills"></ul>
-            <div class="facts-box">
-                <div class="track" id="track" tabindex="0" aria-label="Curiosidades"></div>
-                <div class="nav">
-                    <button type="button" class="btn round" id="btn-prev" aria-label="Curiosidade anterior">‹</button>
-                    <span id="counter"></span>
-                    <button type="button" class="btn round" id="btn-next" aria-label="Curiosidade seguinte">›</button>
-                </div>
-            </div>
+        <div id="stations"></div>
 
-            <dl class="facts">
-                <div><dt>Comprimento até</dt><dd id="shark-size"></dd></div>
-                <div><dt>Profundidade</dt><dd id="shark-depth"></dd></div>
-            </dl>
-
-            <div class="scale" aria-hidden="true">
-                <div class="row"><span id="scale-name"></span><i id="scale-shark"></i></div>
-                <div class="row"><span>Pessoa</span><i class="person" id="scale-person"></i></div>
-            </div>
+        <section class="floor">
+            <h2>Chegaste ao fundo</h2>
+            <p>18 tubarões, da superfície até aos mil metros. Escolhe um para ver a ficha completa.</p>
+            <ul class="floor-list" id="floor-list"></ul>
+            <button type="button" class="btn ghost" id="btn-top">Voltar à superfície ↑</button>
         </section>
     </main>
 
-    <div class="bottom-bar">
+    <div class="bottom-bar" id="bottom-bar">
+        <button type="button" class="btn ghost" id="btn-deeper">Mais fundo ↓</button>
         <button type="button" class="btn go" id="btn-random-m">Surpreende-me</button>
     </div>
 
-    <footer>
-        <div class="wave"></div>
-        <div class="wave"></div>
-        <div class="wave"></div>
-    </footer>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shark-name" hidden>
+        <div class="sheet-head">
+            <button type="button" class="btn ghost" id="btn-back">‹ Voltar ao mergulho</button>
+            <div class="sheet-right">
+                <span class="sheet-depth" id="sheet-depth"></span>
+                <button type="button" class="btn go desk-only" id="btn-random-s">Surpreende-me</button>
+            </div>
+        </div>
+
+        <div class="card" id="card" aria-live="polite">
+            <section class="art">
+                <div class="frame" id="frame">
+                    <div class="swim">
+                        <div class="drawing" id="shark-drawing" role="img"></div>
+                    </div>
+                    <img id="shark-photo" alt="">
+                </div>
+                <button type="button" class="btn flip" id="btn-photo" aria-pressed="false">Ver foto</button>
+            </section>
+
+            <section class="info">
+                <h2 id="shark-name"></h2>
+                <p class="sci" id="shark-sci"></p>
+                <ul class="pills" id="shark-pills"></ul>
+                <div class="facts-box">
+                    <div class="track" id="track" tabindex="0" aria-label="Curiosidades"></div>
+                    <div class="nav">
+                        <button type="button" class="btn round" id="btn-prev" aria-label="Curiosidade anterior">‹</button>
+                        <span id="counter"></span>
+                        <button type="button" class="btn round" id="btn-next" aria-label="Curiosidade seguinte">›</button>
+                    </div>
+                </div>
+
+                <dl class="facts">
+                    <div><dt>Comprimento até</dt><dd id="shark-size"></dd></div>
+                    <div><dt>Profundidade</dt><dd id="shark-depth"></dd></div>
+                </dl>
+
+                <div class="scale" aria-hidden="true">
+                    <div class="row"><span id="scale-name"></span><i id="scale-shark"></i></div>
+                    <div class="row"><span>Pessoa</span><i class="person" id="scale-person"></i></div>
+                </div>
+            </section>
+        </div>
+    </div>
 
     <dialog id="all">
         <div class="all-head">
