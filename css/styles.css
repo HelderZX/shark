@@ -863,7 +863,7 @@ dialog[open] .all-list li {
     padding: 10vh 0;
 }
 
-.station:nth-of-type(even) .st-art {
+.station:nth-of-type(even) .st-media {
     order: 2;
 }
 
@@ -915,6 +915,66 @@ dialog[open] .all-list li {
     background: radial-gradient(closest-side, rgba(255, 255, 255, 0.2), transparent);
 }
 
+/* Fotografia no próprio mergulho: abre num círculo a partir do botão "Ver foto" */
+.st-media {
+    position: relative;
+}
+
+.st-photo {
+    position: absolute;
+    inset: 4%;
+    width: 92%;
+    height: 92%;
+    object-fit: cover;
+    border-radius: 32px;
+    pointer-events: none;
+    box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.7);
+    clip-path: circle(0% at 86% 86%);
+    transition: clip-path 0.7s var(--ease-out);
+}
+
+.st-media.photo .st-photo {
+    clip-path: circle(150% at 86% 86%);
+}
+
+.st-media .drawing {
+    transition:
+        transform 0.5s var(--ease-out),
+        opacity 0.3s;
+}
+
+.st-media.photo .drawing {
+    opacity: 0;
+}
+
+.st-photo-btn {
+    position: absolute;
+    right: 6%;
+    bottom: 6%;
+    z-index: 1;
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 14px;
+    background: #fff;
+    color: var(--deep);
+    box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.45);
+}
+
+.st-photo-btn:hover {
+    background: #e7f6fb;
+}
+
+/* No computador, basta passar o rato pelo desenho */
+@media (hover: hover) {
+    .st-media:hover .st-photo {
+        clip-path: circle(150% at 86% 86%);
+    }
+
+    .st-media:hover .drawing {
+        opacity: 0;
+    }
+}
+
 .st-depth {
     font: 800 15px Archivo, Inter, sans-serif;
     color: #9fd6e8;
@@ -960,19 +1020,19 @@ dialog[open] .all-list li {
 }
 
 /* Entrada ao chegar a cada tubarão */
-.station .st-art,
+.station .st-media,
 .station .st-text > * {
     transition:
         opacity 0.7s var(--ease-out),
         transform 0.9s var(--ease-out);
 }
 
-.station.hidden .st-art {
+.station.hidden .st-media {
     opacity: 0;
     transform: translateX(14%);
 }
 
-.station.hidden:nth-of-type(even) .st-art {
+.station.hidden:nth-of-type(even) .st-media {
     transform: translateX(-14%);
 }
 
@@ -1590,7 +1650,7 @@ body.locked {
         padding: 7vh 0;
     }
 
-    .station:nth-of-type(even) .st-art {
+    .station:nth-of-type(even) .st-media {
         order: 0;
     }
 

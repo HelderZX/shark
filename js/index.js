@@ -229,7 +229,27 @@ function buildDive() {
         open.href = "#" + shark.id;
         text.append(open);
 
-        station.append(art, text);
+        // Fotografia no próprio mergulho, sem abrir a ficha
+        const media = el("div", "st-media");
+        media.append(art);
+        if (shark.foto) {
+            const photo = el("img", "st-photo");
+            photo.src = shark.foto;
+            photo.alt = "Fotografia: " + shark.nome;
+            photo.loading = "lazy";
+            photo.decoding = "async";
+            const btn = el("button", "btn st-photo-btn", "Ver foto");
+            btn.type = "button";
+            btn.setAttribute("aria-pressed", "false");
+            btn.addEventListener("click", () => {
+                const on = media.classList.toggle("photo");
+                btn.textContent = on ? "Ver desenho" : "Ver foto";
+                btn.setAttribute("aria-pressed", String(on));
+            });
+            media.append(photo, btn);
+        }
+
+        station.append(media, text);
         box.append(station);
         stationEls.push(station);
         anchors.push(station);
