@@ -51,6 +51,7 @@
             <p>Desce da superfície até mais de mil metros. Cada tubarão aparece à profundidade onde costuma andar, e quanto mais fundo, mais escuro fica.</p>
             <div class="surface-actions">
                 <button type="button" class="btn go" id="btn-start">Começar a descer</button>
+                <button type="button" class="btn ghost" data-jump="quiz">Ir para o quiz</button>
             </div>
         </section>
 
@@ -80,7 +81,7 @@
                 </div>
             </div>
 
-            <h2 class="floor-h">Do mais pequeno ao maior</h2>
+            <h2 class="floor-h" id="sizes-title">Do mais pequeno ao maior</h2>
             <p>Todos à mesma escala, ao lado de uma pessoa.</p>
             <ol class="sizes" id="sizes"></ol>
 
@@ -91,16 +92,17 @@
     </main>
 
     <div class="bottom-bar" id="bottom-bar">
-        <button type="button" class="btn ghost" id="btn-deeper">Mais fundo ↓</button>
-        <button type="button" class="btn go" id="btn-random-m">Surpreende-me</button>
+        <button type="button" class="btn ghost" id="btn-random-m">Surpreende-me</button>
+        <button type="button" class="btn go" id="btn-deeper">Mais fundo ↓</button>
+        <button type="button" class="btn round" id="btn-up" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
     </div>
 
     <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shark-name" hidden>
         <div class="sheet-head">
-            <button type="button" class="btn ghost" id="btn-back">‹ Voltar ao mergulho</button>
+            <button type="button" class="btn ghost" id="btn-back">‹ Voltar<span class="desk-only"> ao mergulho</span></button>
             <div class="sheet-right">
                 <span class="sheet-depth" id="sheet-depth"></span>
-                <button type="button" class="btn go desk-only" id="btn-random-s">Surpreende-me</button>
+                <button type="button" class="btn go" id="btn-random-s">Surpreende-me</button>
             </div>
         </div>
 
@@ -145,9 +147,20 @@
     <dialog id="all">
         <div class="all-head">
             <h2>Todos os tubarões</h2>
-            <button type="button" class="btn round" id="btn-close" aria-label="Fechar">×</button>
+            <button type="button" class="btn round" id="btn-close" aria-label="Fechar" autofocus>×</button>
+            <input type="search" id="all-search" placeholder="Procurar pelo nome" aria-label="Procurar um tubarão pelo nome" autocomplete="off" enterkeyhint="search">
+            <div class="all-filters" id="all-filters" role="group" aria-label="Filtrar">
+                <button type="button" class="btn chip" data-filter="portugal" aria-pressed="false">Vistos em Portugal</button>
+                <button type="button" class="btn chip" data-filter="perigo" aria-pressed="false">Em perigo</button>
+                <button type="button" class="btn chip" data-filter="fundo" aria-pressed="false">A partir dos 200 m</button>
+            </div>
         </div>
+        <p class="all-empty" id="all-empty" role="status"></p>
         <ul class="all-list" id="all-list"></ul>
+        <div class="all-jumps">
+            <button type="button" class="btn ghost" data-jump="quiz">Ir para o quiz</button>
+            <button type="button" class="btn ghost" data-jump="sizes-title">Comparar tamanhos</button>
+        </div>
     </dialog>
 
     <script src="js/data.js"></script>

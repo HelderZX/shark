@@ -106,8 +106,7 @@ img {
 }
 
 .top,
-.dive,
-.bottom-bar {
+.dive {
     position: relative;
     z-index: 1;
 }
@@ -621,9 +620,47 @@ img {
     }
 }
 
-/* Barra de baixo (só telemóvel) */
+/* Barra de baixo: no computador, só o botão de voltar ao topo */
 
 .bottom-bar {
+    position: fixed;
+    z-index: 3;
+    right: var(--pad);
+    bottom: 24px;
+}
+
+@media (min-width: 900px) {
+    #btn-deeper,
+    #btn-random-m {
+        display: none;
+    }
+}
+
+/* No fundo já não há mais para descer */
+.bottom-bar.at-floor #btn-deeper {
+    display: none;
+}
+
+#btn-up {
+    width: 52px;
+    min-height: 52px;
+    flex: none;
+    background: #fff;
+    color: var(--deep);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+        opacity 0.25s,
+        visibility 0.25s,
+        transform 0.25s var(--ease-spring);
+}
+
+.away-from-top #btn-up {
+    visibility: visible;
+    opacity: 1;
+}
+
+body.locked .bottom-bar {
     display: none;
 }
 
@@ -684,11 +721,82 @@ dialog::backdrop {
     position: sticky;
     top: 0;
     z-index: 1;
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
     align-items: center;
-    padding: 18px 18px 12px 22px;
+    padding: 18px 18px 12px;
     background: #0a4a6b;
+}
+
+/* Altura fixa: a janela não salta de tamanho enquanto se procura */
+#all {
+    height: min(85vh, 900px);
+}
+
+#all-search {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 99px;
+    background: #fff;
+    color: var(--ink);
+    font: 17px Inter, system-ui, sans-serif;
+}
+
+#all-search::placeholder {
+    color: #4a6476;
+}
+
+#all-search:focus-visible {
+    outline: 3px solid #ffd34d;
+    outline-offset: 2px;
+}
+
+.all-filters {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.btn.chip {
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 14px;
+}
+
+.btn.chip[aria-pressed="true"] {
+    background: #fff;
+    color: var(--deep);
+}
+
+.all-empty {
+    margin: 0;
+    padding: 0 22px;
+}
+
+.all-empty:not(:empty) {
+    padding-block: 12px;
+}
+
+.all-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 18px 20px;
+}
+
+.all-list small {
+    display: block;
+    color: #9fd6e8;
+    font-size: 13px;
+}
+
+dialog[open] .all-list.still li {
+    animation: none;
 }
 
 .all-head h2 {
@@ -794,6 +902,9 @@ dialog[open] .all-list li {
 }
 
 .surface-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-top: 28px;
     animation: rise 0.8s var(--ease-out) 0.24s backwards;
 }
@@ -1645,7 +1756,7 @@ body.locked {
         gap: 8px;
         align-items: start;
         padding-top: 0;
-        padding-bottom: 110px;
+        padding-bottom: 40px;
     }
 
     .depth-pill {
@@ -1696,8 +1807,6 @@ body.locked {
     }
 
     .bottom-bar {
-        display: block;
-        position: fixed;
         z-index: 5;
         left: 0;
         right: 0;
@@ -1712,23 +1821,32 @@ body.locked {
     }
 
     .bottom-bar .btn {
-        flex: 1;
+        display: block;
+        flex: 1 1 auto;
         min-height: 52px;
-        font-size: 17px;
+        padding: 0 10px;
+        font-size: 16px;
+        white-space: nowrap;
+    }
+
+    .bottom-bar #btn-up {
+        display: none;
+        flex: none;
+        padding: 0;
+        font-size: 24px;
+    }
+
+    .bottom-bar.away-from-top #btn-up {
+        display: block;
     }
 
     .bottom-bar .btn.ghost {
-        flex: 0.8;
         background: rgba(255, 255, 255, 0.16);
         -webkit-backdrop-filter: blur(8px);
         backdrop-filter: blur(8px);
     }
 
-    body.locked .bottom-bar {
-        z-index: 7;
-    }
-
-    body.locked #btn-deeper {
+    .sheet-depth {
         display: none;
     }
 
@@ -1752,6 +1870,19 @@ body.locked {
 
     .size-name {
         text-align: left;
+    }
+}
+
+/* Telemóveis muito estreitos: os três botões da barra cabem sem cortar o texto */
+@media (max-width: 374px) {
+    .bottom-bar {
+        gap: 6px;
+    }
+
+    .bottom-bar .btn,
+    .bottom-bar .btn.ghost {
+        padding: 0 6px;
+        font-size: 14px;
     }
 }
 
