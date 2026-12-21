@@ -1,5 +1,6 @@
 // Uma entrada por tubarão. tamanho: comprimento máximo aproximado, em metros.
 // profundidade: [mínima, máxima] habitual, em metros. uicn: LC, NT, VU, EN, CR ou null.
+// mergulho: profundidade típica onde costuma andar, em metros; ordena e posiciona o tubarão no mergulho da página inicial.
 // portugal: true se é visto em águas portuguesas.
 const SHARKS = [
     {
@@ -8,6 +9,7 @@ const SHARKS = [
         cientifico: "Rhincodon typus",
         tamanho: 18,
         profundidade: [0,1900],
+        mergulho: 10,
         uicn: "EN",
         portugal: true,
         habitat: "Mar aberto, águas quentes",
@@ -32,6 +34,7 @@ const SHARKS = [
         cientifico: "Cetorhinus maximus",
         tamanho: 10,
         profundidade: [0,1200],
+        mergulho: 15,
         uicn: "EN",
         portugal: true,
         habitat: "Costa e mar aberto, águas frias",
@@ -56,6 +59,7 @@ const SHARKS = [
         cientifico: "Isurus oxyrinchus",
         tamanho: 4,
         profundidade: [0,900],
+        mergulho: 250,
         uicn: "EN",
         portugal: true,
         habitat: "Mar aberto",
@@ -80,6 +84,7 @@ const SHARKS = [
         cientifico: "Alopias vulpinus",
         tamanho: 6,
         profundidade: [0,650],
+        mergulho: 150,
         uicn: "VU",
         portugal: true,
         habitat: "Costa e mar aberto",
@@ -104,6 +109,7 @@ const SHARKS = [
         cientifico: "Carcharhinus leucas",
         tamanho: 3.4,
         profundidade: [0,150],
+        mergulho: 30,
         uicn: "VU",
         portugal: false,
         habitat: "Costa, estuários e rios",
@@ -128,6 +134,7 @@ const SHARKS = [
         cientifico: "Galeocerdo cuvier",
         tamanho: 5.5,
         profundidade: [0,350],
+        mergulho: 50,
         uicn: "NT",
         portugal: false,
         habitat: "Costa e mar aberto, águas quentes",
@@ -152,6 +159,7 @@ const SHARKS = [
         cientifico: "Carcharodon carcharias",
         tamanho: 6,
         profundidade: [0,1200],
+        mergulho: 100,
         uicn: "VU",
         portugal: false,
         habitat: "Costa, águas temperadas",
@@ -176,6 +184,7 @@ const SHARKS = [
         cientifico: "Carcharhinus longimanus",
         tamanho: 4,
         profundidade: [0,200],
+        mergulho: 80,
         uicn: "CR",
         portugal: false,
         habitat: "Mar aberto, águas quentes",
@@ -199,6 +208,7 @@ const SHARKS = [
         cientifico: "Prionace glauca",
         tamanho: 3.8,
         profundidade: [0,1000],
+        mergulho: 200,
         uicn: "NT",
         portugal: true,
         habitat: "Mar aberto",
@@ -223,6 +233,7 @@ const SHARKS = [
         cientifico: "Sphyrna mokarran",
         tamanho: 6,
         profundidade: [0,300],
+        mergulho: 60,
         uicn: "CR",
         portugal: false,
         habitat: "Costa e recifes, águas quentes",
@@ -247,6 +258,7 @@ const SHARKS = [
         cientifico: "Ginglymostoma cirratum",
         tamanho: 3,
         profundidade: [0,75],
+        mergulho: 20,
         uicn: "VU",
         portugal: false,
         habitat: "Recifes e fundos costeiros",
@@ -270,6 +282,7 @@ const SHARKS = [
         cientifico: "Carcharhinus melanopterus",
         tamanho: 1.6,
         profundidade: [0,75],
+        mergulho: 5,
         uicn: "VU",
         portugal: false,
         habitat: "Recifes de coral",
@@ -293,6 +306,7 @@ const SHARKS = [
         cientifico: "Chiloscyllium punctatum",
         tamanho: 1,
         profundidade: [0,85],
+        mergulho: 25,
         uicn: "NT",
         portugal: false,
         habitat: "Recifes e fundos baixos",
@@ -315,6 +329,7 @@ const SHARKS = [
         cientifico: "Negaprion brevirostris",
         tamanho: 3,
         profundidade: [0,90],
+        mergulho: 10,
         uicn: "VU",
         portugal: false,
         habitat: "Costa, mangais e recifes",
@@ -338,6 +353,7 @@ const SHARKS = [
         cientifico: "Hexanchus griseus",
         tamanho: 5,
         profundidade: [100,2500],
+        mergulho: 900,
         uicn: "NT",
         portugal: true,
         habitat: "Mar profundo",
@@ -362,6 +378,7 @@ const SHARKS = [
         cientifico: "Isistius brasiliensis",
         tamanho: 0.5,
         profundidade: [0,3700],
+        mergulho: 1000,
         uicn: "LC",
         portugal: false,
         habitat: "Mar aberto, profundezas",
@@ -385,6 +402,7 @@ const SHARKS = [
         cientifico: "Etmopterus perryi",
         tamanho: 0.2,
         profundidade: [280,440],
+        mergulho: 350,
         uicn: null,
         portugal: false,
         habitat: "Fundo, mar das Caraíbas",
@@ -407,6 +425,7 @@ const SHARKS = [
         cientifico: "Pristiophorus cirratus",
         tamanho: 1.4,
         profundidade: [40,300],
+        mergulho: 150,
         uicn: "LC",
         portugal: false,
         habitat: "Fundo, costa sul da Austrália",
@@ -423,4 +442,19 @@ const SHARKS = [
             "Nascem entre 3 e 22 crias de cada vez.",
         ],
     },
+];
+
+// Faixas "Sabias que" entre tubarões no mergulho; "depois" é o id do tubarão a seguir ao qual aparecem.
+const FACTS = [
+    { depois: "tubarao-frade", numero: "450 milhões", texto: "de anos: os tubarões já existiam antes das primeiras árvores, que surgiram há cerca de 385 milhões." },
+    { depois: "tubarao-touro", numero: "0 ossos", texto: "O esqueleto dos tubarões é todo de cartilagem, como a ponta do nariz humano." },
+    { depois: "tubarao-branco", numero: "Milhares", texto: "de dentes ao longo da vida: crescem em filas e os de trás avançam para o lugar dos que caem." },
+    { depois: "tubarao-anequim", numero: "Sexto sentido", texto: "Poros no focinho, as ampolas de Lorenzini, sentem a eletricidade do coração de uma presa escondida na areia." },
+    { depois: "albafar", numero: "Cerca de 100 milhões", texto: "de tubarões são mortos por pessoas todos os anos. Os tubarões matam, em média, menos de 10 pessoas por ano." },
+];
+
+// Marcos de profundidade no mergulho.
+const ZONES = [
+    { profundidade: 200, nome: "Zona do crepúsculo", texto: "A partir daqui a luz do sol já não chega para as algas fazerem fotossíntese. Fica tudo azul-escuro." },
+    { profundidade: 1000, nome: "Zona da meia-noite", texto: "Escuridão total. A única luz é a que os próprios animais produzem." },
 ];
