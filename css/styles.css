@@ -1121,6 +1121,246 @@ dialog[open] .all-list li {
     font-size: 13px;
 }
 
+/* Quiz "Verdadeiro ou falso?" */
+
+.floor-h {
+    margin-top: 64px;
+}
+
+.floor h2.floor-h {
+    font-size: clamp(28px, 4vw, 42px);
+}
+
+.quiz {
+    max-width: 680px;
+    margin: 8px 0 0;
+    padding: 26px clamp(18px, 4vw, 34px) 28px;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+    transition:
+        background-color 0.35s,
+        border-color 0.35s;
+}
+
+.quiz.right {
+    background: rgba(70, 200, 150, 0.14);
+    border-color: rgba(110, 230, 180, 0.45);
+}
+
+.quiz.wrong {
+    background: rgba(255, 90, 60, 0.12);
+    border-color: rgba(255, 130, 100, 0.45);
+}
+
+.quiz.swap .quiz-q {
+    animation: quiz-in 0.45s var(--ease-out);
+}
+
+@keyframes quiz-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+.quiz-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9fd6e8;
+}
+
+.quiz-dots {
+    display: flex;
+    gap: 6px;
+    margin: 14px 0 18px;
+}
+
+.quiz-dots i {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.15);
+    transition: background-color 0.3s;
+}
+
+.quiz-dots i.now {
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.quiz-dots i.ok {
+    background: #5fe0a8;
+}
+
+.quiz-dots i.no {
+    background: var(--coral);
+}
+
+.quiz-q {
+    font-family: "Archivo", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(21px, 2.6vw, 28px);
+    line-height: 1.2;
+    margin: 0 0 22px;
+    min-height: 2.4em;
+}
+
+.quiz-answers {
+    display: flex;
+    gap: 10px;
+}
+
+.quiz-answers[hidden] {
+    display: none;
+}
+
+.quiz-btn {
+    flex: 1;
+    min-height: 54px;
+    font-size: 17px;
+}
+
+.quiz-btn:disabled:not(.picked) {
+    opacity: 0.35;
+}
+
+.quiz.right .quiz-btn.picked {
+    background: #2fbf86;
+}
+
+.quiz.wrong .quiz-btn.picked {
+    background: var(--coral);
+    animation: quiz-shake 0.4s;
+}
+
+@keyframes quiz-shake {
+    25% {
+        transform: translateX(-6px);
+    }
+    50% {
+        transform: translateX(5px);
+    }
+    75% {
+        transform: translateX(-3px);
+    }
+}
+
+.quiz-result {
+    animation: quiz-in 0.4s var(--ease-out);
+}
+
+.quiz-result p {
+    margin: 18px 0;
+    font-size: 17px;
+    line-height: 1.5;
+    color: #e3f2f8;
+}
+
+.quiz.done .quiz-result p {
+    margin-top: 0;
+}
+
+.quiz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Comparador de tamanhos */
+
+.sizes {
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+}
+
+.sizes li {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    align-items: center;
+    gap: 14px;
+    min-height: 30px;
+}
+
+.size-name {
+    font-size: 14px;
+    color: #cfe6ef;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: right;
+    transition: color 0.2s;
+}
+
+a.size-name:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.size-lane {
+    max-width: 640px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.size-lane b {
+    flex: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: #9fd6e8;
+    font-variant-numeric: tabular-nums;
+}
+
+.size-fig {
+    flex: none;
+    width: max(calc(var(--w) * 0.86), 12px);
+    aspect-ratio: 2.42;
+    background: #fff;
+    -webkit-mask: var(--src) left center / contain no-repeat;
+    mask: var(--src) left center / contain no-repeat;
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.8s var(--ease-out) calc(var(--i) * 35ms);
+}
+
+.sizes.in .size-fig {
+    transform: none;
+}
+
+.sizes li:hover .size-fig {
+    background: #bfefff;
+}
+
+.sizes li.person .size-name {
+    color: #ffd3c9;
+    font-weight: 700;
+}
+
+.sizes li.person .size-fig {
+    aspect-ratio: auto;
+    width: calc(var(--w) * 0.86);
+    height: 6px;
+    border-radius: 3px;
+    background: var(--coral);
+    -webkit-mask: none;
+    mask: none;
+}
+
+.sizes li.person b {
+    color: #ffd3c9;
+}
+
 /* Régua de profundidade (computador) */
 
 .rail {
@@ -1419,6 +1659,19 @@ body.locked {
     .track p {
         font-size: 17px;
     }
+
+    .sizes {
+        gap: 10px;
+    }
+
+    .sizes li {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    .size-name {
+        text-align: left;
+    }
 }
 
 /* Em ecrãs de toque não há "passar por cima": tira os efeitos de hover que ficariam presos */
@@ -1430,6 +1683,7 @@ body.locked {
     .pills li:hover,
     .all-list a:hover,
     .floor-list a:hover,
+    .quiz-btn:hover,
     .rail li button:hover,
     .brand:hover {
         transform: none;
