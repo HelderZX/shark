@@ -899,6 +899,73 @@ dialog[open] .all-list li {
     padding-right: var(--pad);
 }
 
+/* Primeiro ecrã: tubarões em contraluz, vistos de baixo. Quanto mais longe, mais se confundem com a água. */
+.scene {
+    position: absolute;
+    top: -80px;
+    left: 0;
+    right: 0;
+    height: 100vh;
+    height: 100dvh;
+    pointer-events: none;
+    background: radial-gradient(75% 65% at 72% 0%, rgba(170, 235, 250, 0.6), rgba(110, 205, 230, 0.22) 45%, transparent 75%);
+}
+
+.scene i {
+    position: absolute;
+    -webkit-mask: var(--src) center / contain no-repeat;
+    mask: var(--src) center / contain no-repeat;
+    animation: cruise 16s ease-in-out infinite alternate;
+}
+
+@keyframes cruise {
+    from {
+        transform: translate(2.5vw, 6px) rotate(0.8deg);
+    }
+    to {
+        transform: translate(-2.5vw, -8px) rotate(-1.2deg);
+    }
+}
+
+.scene .near {
+    --src: url("../img/sharks/cheios/Great_White_Shark.svg");
+    aspect-ratio: 794 / 328;
+    width: min(56vw, 90vh);
+    right: -5vw;
+    bottom: 7%;
+    background: linear-gradient(180deg, #0a4a69, #052b40);
+}
+
+.scene .far-1 {
+    --src: url("../img/sharks/cheios/Great_Hammerhead_Shark.svg");
+    aspect-ratio: 786 / 353;
+    width: 21vw;
+    right: 7vw;
+    top: 19%;
+    background: #1f7596;
+    animation-duration: 21s;
+}
+
+.scene .far-2 {
+    --src: url("../img/sharks/cheios/Common_Thresher_Shark.svg");
+    aspect-ratio: 794 / 286;
+    width: 11vw;
+    right: 33vw;
+    top: 14%;
+    background: #2c8fb0;
+    animation-duration: 26s;
+}
+
+.scene .far-3 {
+    --src: url("../img/sharks/cheios/Blue_Shark.svg");
+    aspect-ratio: 790 / 320;
+    width: 7vw;
+    right: 27vw;
+    top: 38%;
+    background: #2787a9;
+    animation-duration: 30s;
+}
+
 .surface {
     position: relative;
     min-height: calc(100vh - 80px);
@@ -912,12 +979,14 @@ dialog[open] .all-list li {
 
 .surface h1 {
     font-size: clamp(40px, 7vw, 84px);
+    text-wrap: balance;
     animation: rise 0.8s var(--ease-out) backwards;
 }
 
 .surface p {
     font-size: clamp(17px, 1.6vw, 20px);
     color: #d6eef6;
+    text-wrap: balance;
     max-width: 34em;
     margin: 18px 0 0;
     animation: rise 0.8s var(--ease-out) 0.12s backwards;
@@ -1796,6 +1865,30 @@ body.locked {
 
     .st-text p {
         font-size: 17px;
+    }
+
+    .scene .near {
+        width: 104vw;
+        right: -20vw;
+        bottom: 11%;
+    }
+
+    .scene .far-1 {
+        width: 46vw;
+        right: 5vw;
+        top: 13%;
+    }
+
+    .scene .far-2 {
+        width: 27vw;
+        right: 64vw;
+        top: 11%;
+    }
+
+    .scene .far-3 {
+        width: 17vw;
+        right: 62vw;
+        top: 21%;
     }
 
     .surface {
