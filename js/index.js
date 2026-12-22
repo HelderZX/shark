@@ -26,6 +26,11 @@ const maskUrl = (src) => 'url("' + new URL(src, location.href).href + '")';
 // Nas listas o contorno é fino demais para se ver: usa-se a silhueta cheia.
 const solid = (shark) => maskUrl(shark.desenho.replace("img/sharks/", "img/sharks/cheios/"));
 const TITLE = document.title;
+// Sem o prefixo comum ("Tubarão-", "Tubarão-de-"), para o nome caber numa linha na régua e nos botões da ficha.
+const shortName = (shark) => {
+    const short = shark.nome.replace(/^Tubarão-(d[ae]-)?/, "").replace(/-/g, " ");
+    return short[0].toUpperCase() + short.slice(1);
+};
 const plain = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/-/g, " ").toLowerCase();
 const roundDepth = (d) => (d < 50 ? Math.round(d) : d < 300 ? Math.round(d / 5) * 5 : Math.round(d / 10) * 10);
 
@@ -299,9 +304,7 @@ function buildDive() {
             const b = el("button");
             b.type = "button";
             b.title = s.nome;
-            // Na régua sai o prefixo comum ("Tubarão-", "Tubarão-de-"), para os nomes caberem numa linha.
-            const short = s.nome.replace(/^Tubarão-(d[ae]-)?/, "").replace(/-/g, " ");
-            b.append(el("span", "", short[0].toUpperCase() + short.slice(1)), el("small", "", metres(s.mergulho)));
+            b.append(el("span", "", shortName(s)), el("small", "", metres(s.mergulho)));
             b.addEventListener("click", () => scrollToStation(stationEls[i]));
             li.append(b);
             return li;
@@ -491,6 +494,17 @@ function render(shark) {
     $("track").replaceChildren(...shark.curiosidades.map((text) => el("p", "", text)));
     $("track").scrollLeft = 0;
     updateCounter(false);
+
+    // Anterior e seguinte, pela ordem do mergulho.
+    const at = DIVE.indexOf(shark);
+    for (const [id, other] of [["go-prev", DIVE[at - 1]], ["go-next", DIVE[at + 1]]]) {
+        const link = $(id);
+        link.classList.toggle("none", !other);
+        if (!other) continue;
+        link.href = "#" + other.id;
+        link.title = other.nome;
+        link.querySelector("b").textContent = shortName(other);
+    }
 
     for (const a of document.querySelectorAll(".all-list a")) {
         a.setAttribute("aria-current", a.dataset.id === shark.id ? "true" : "false");
@@ -816,6 +830,8 @@ $("all").addEventListener("cancel", (e) => {
 
 for (const id of ["btn-random", "btn-random-m", "btn-random-s"]) $(id).addEventListener("click", goRandom);
 $("btn-back").addEventListener("click", backToDive);
+// Ao fechar, o mergulho fica no tubarão a que se chegou.
+for (const id of ["go-prev", "go-next"]) $(id).addEventListener("click", () => (landing = $(id).hash.slice(1)));
 $("btn-start").addEventListener("click", () => scrollToStation(stationEls[0]));
 $("btn-deeper").addEventListener("click", goDeeper);
 for (const id of ["btn-top", "btn-up"]) $(id).addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" }));
