@@ -23,7 +23,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/styles.css">
+    <!-- Mudar o ?v= dos três ficheiros a cada publicação: sem isso, o browser pode juntar a página nova a estilos ou dados antigos. -->
+    <link rel="stylesheet" href="css/styles.css?v=2026-12-22">
 </head>
 <body>
     <div class="sea" aria-hidden="true">
@@ -36,7 +37,7 @@
         <a class="brand" href="#" id="brand">Tutubarões</a>
         <div class="actions">
             <button type="button" class="btn ghost depth-pill" id="btn-depth" aria-label="Profundidade atual. Abrir a lista de tubarões"><span id="depth-now">0 m</span></button>
-            <button type="button" class="btn round search" data-search aria-label="Procurar um tubarão" title="Procurar um tubarão"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+            <button type="button" class="btn round search" data-search aria-label="Procurar um tubarão" title="Procurar um tubarão"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
             <button type="button" class="btn ghost desk-only" id="btn-all">Todos os tubarões</button>
             <button type="button" class="btn go desk-only" id="btn-random">Surpreende-me</button>
         </div>
@@ -111,7 +112,7 @@
             <button type="button" class="btn ghost" id="btn-back">‹ Voltar<span class="desk-only"> ao mergulho</span></button>
             <div class="sheet-right">
                 <span class="sheet-depth" id="sheet-depth"></span>
-                <button type="button" class="btn round search" data-search aria-label="Procurar um tubarão" title="Procurar um tubarão"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+                <button type="button" class="btn round search" data-search aria-label="Procurar um tubarão" title="Procurar um tubarão"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
                 <button type="button" class="btn go" id="btn-random-s">Surpreende-me</button>
             </div>
         </div>
@@ -192,7 +193,7 @@
         </div>
     </dialog>
 
-    <script src="js/data.js"></script>
-    <script src="js/index.js"></script>
+    <script src="js/data.js?v=2026-12-22"></script>
+    <script src="js/index.js?v=2026-12-22"></script>
 </body>
 </html>
