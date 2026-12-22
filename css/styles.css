@@ -499,6 +499,30 @@ img {
     color: #ffe08a;
 }
 
+.names {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px 12px;
+    margin: 12px 0 0;
+    font-size: 15px;
+}
+
+.names dt {
+    color: #cfe9f3;
+}
+
+.names dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+.names-note {
+    margin: 8px 0 0;
+    font-size: 15px;
+    line-height: 1.4;
+    color: #ffe08a;
+}
+
 /* Curiosidades */
 
 .facts-box {
