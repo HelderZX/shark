@@ -74,7 +74,7 @@ function buildSizes() {
             if (!s.pessoa) label.href = "#" + s.id;
             const lane = el("span", "size-lane");
             const fig = el("i", "size-fig");
-            if (!s.pessoa) fig.style.setProperty("--src", solid(s));
+            fig.style.setProperty("--src", s.pessoa ? maskUrl("img/pessoa.svg") : solid(s));
             lane.append(fig, el("b", "", length(s.tamanho).replace(".", ",")));
             li.append(label, lane);
             return li;
@@ -427,6 +427,20 @@ function countUp(node, to, format, from = 0) {
     requestAnimationFrame(step);
 }
 
+// O comprimento dito em pessoas.
+function inPeople(size) {
+    const r = size / PERSON;
+    if (r < 0.2) return "Cabe na palma da mão";
+    if (r < 0.4) return "Cerca de um terço de uma pessoa";
+    if (r < 0.55) return "Cerca de metade de uma pessoa";
+    if (r < 0.85) return "Menor do que uma pessoa";
+    if (r < 1.15) return "Do tamanho de uma pessoa";
+    if (r < 1.3) return "Um pouco maior do que uma pessoa";
+    if (r < 1.65) return "Vez e meia uma pessoa";
+    const n = r > 5 ? Math.round(r) : Math.round(r * 2) / 2;
+    return "O comprimento de " + Math.floor(n) + " pessoas" + (n % 1 ? " e meia" : "");
+}
+
 function render(shark) {
     current = shark;
     deck = deck.filter((id) => id !== shark.id);
@@ -451,19 +465,12 @@ function render(shark) {
     $("shark-risk").textContent = IUCN[shark.uicn] ?? "";
     $("shark-risk").className = "iucn-" + shark.uicn;
 
-    // Barras de tamanho crescem a partir de zero.
+    // Tubarão e pessoa desenhados à mesma escala: o mais comprido ocupa a largura toda.
     const top = Math.max(size, PERSON);
-    $("scale-name").textContent = shark.nome;
-    const bars = [
-        [$("scale-shark"), (size / top) * 100],
-        [$("scale-person"), (PERSON / top) * 100],
-    ];
-    for (const [bar] of bars) bar.style.width = "0";
-    requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
-            for (const [bar, w] of bars) bar.style.width = w + "%";
-        })
-    );
+    $("scale-text").textContent = inPeople(size);
+    $("scale-shark").src = shark.desenho.replace("img/sharks/", "img/sharks/cheios/");
+    $("scale-shark").style.width = (size / top) * 100 + "%";
+    $("scale-person").style.width = (PERSON / top) * 100 + "%";
 
     const drawing = $("shark-drawing");
     drawing.style.setProperty("--src", maskUrl(shark.desenho));
