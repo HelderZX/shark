@@ -179,6 +179,20 @@ img {
     font-size: 24px;
 }
 
+.btn.search {
+    flex: none;
+    display: grid;
+    place-items: center;
+}
+
+.btn.search svg {
+    width: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+}
+
 /* Onda que sai do ponto onde se carrega */
 .ripple {
     position: absolute;
@@ -1849,10 +1863,11 @@ body.locked {
 .sheet-right {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 10px;
 }
 
 .sheet-depth {
+    margin-right: 6px;
     font: 800 15px Archivo, Inter, sans-serif;
     color: #cfe9f3;
     font-variant-numeric: tabular-nums;
@@ -2101,6 +2116,20 @@ body.locked {
 
 /* Telemóveis muito estreitos: os três botões da barra cabem sem cortar o texto */
 @media (max-width: 374px) {
+    .sheet-head {
+        gap: 6px;
+    }
+
+    .sheet-right {
+        gap: 6px;
+    }
+
+    .sheet-head .btn:not(.round) {
+        padding: 0 12px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
     .bottom-bar {
         gap: 6px;
     }

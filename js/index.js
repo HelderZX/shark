@@ -798,27 +798,33 @@ $("all-filters").addEventListener("click", (e) => {
     filterList();
 });
 
-// Abre sempre com a lista completa. No computador o cursor vai logo para a procura; no telemóvel não, para não abrir o teclado.
-function openList() {
+// Abre sempre com a lista completa. O cursor vai logo para a procura no computador ou pela lupa; senão não, para não abrir o teclado do telemóvel.
+function openList(search) {
     $("all-search").value = "";
     for (const chip of $("all-filters").children) chip.setAttribute("aria-pressed", "false");
     filterList();
     $("all-list").classList.remove("still");
     $("all").showModal();
-    if (window.matchMedia("(hover: hover)").matches) $("all-search").focus();
+    if (search || window.matchMedia("(hover: hover)").matches) $("all-search").focus();
 }
 
 // Atalhos para o quiz e para os tamanhos, sem atravessar o mergulho todo.
 for (const b of document.querySelectorAll("[data-jump]")) {
     b.addEventListener("click", () => {
         closeList();
+        // A lista também se abre por cima da ficha: o quiz e os tamanhos estão no mergulho, por baixo dela.
+        if (!$("sheet").hidden) {
+            landing = null;
+            backToDive();
+        }
         const node = $(b.dataset.jump);
         window.scrollTo({ top: node.getBoundingClientRect().top + window.scrollY - 100, behavior: "auto" });
     });
 }
 
-$("btn-all").addEventListener("click", openList);
-$("btn-depth").addEventListener("click", openList);
+$("btn-all").addEventListener("click", () => openList(false));
+$("btn-depth").addEventListener("click", () => openList(false));
+for (const b of document.querySelectorAll("[data-search]")) b.addEventListener("click", () => openList(true));
 $("btn-close").addEventListener("click", closeList);
 $("all").addEventListener("click", (e) => {
     if (e.target === $("all")) closeList();
