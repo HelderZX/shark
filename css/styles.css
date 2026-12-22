@@ -179,6 +179,20 @@ img {
     font-size: 24px;
 }
 
+.btn.search {
+    flex: none;
+    display: grid;
+    place-items: center;
+}
+
+.btn.search svg {
+    width: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+}
+
 /* Onda que sai do ponto onde se carrega */
 .ripple {
     position: absolute;
@@ -1849,13 +1863,105 @@ body.locked {
 .sheet-right {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 10px;
 }
 
 .sheet-depth {
+    margin-right: 6px;
     font: 800 15px Archivo, Inter, sans-serif;
     color: #cfe9f3;
     font-variant-numeric: tabular-nums;
+}
+
+.sheet {
+    display: flex;
+    flex-direction: column;
+}
+
+.sheet .card {
+    flex: 1 0 auto;
+    align-content: start;
+}
+
+/* No computador o desenho acompanha a leitura, acima dos botões do fundo. */
+@media (min-width: 900px) {
+    .sheet .art {
+        position: sticky;
+        top: 84px;
+        align-self: start;
+    }
+
+    .sheet .frame {
+        max-width: min(560px, 100vh - 220px);
+    }
+}
+
+/* Anterior e seguinte: sempre à mão no fundo da ficha */
+.sheet-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 20px var(--pad) max(12px, env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, transparent, rgba(5, 40, 60, 0.92) 45%);
+}
+
+.sheet-nav .btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 1 260px;
+    min-height: 56px;
+    padding: 6px 18px;
+    text-decoration: none;
+    background: #1b5b7a;
+}
+
+.sheet-nav .btn:hover {
+    background: #26708f;
+}
+
+.sheet-nav .next {
+    justify-content: flex-end;
+    text-align: right;
+}
+
+.sheet-nav .none {
+    visibility: hidden;
+}
+
+.sheet-nav small,
+.sheet-nav b {
+    display: block;
+    line-height: 1.25;
+}
+
+.sheet-nav small {
+    font-size: 13px;
+    font-weight: 500;
+    color: #cfe9f3;
+}
+
+.sheet-nav b {
+    font-size: 16px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sheet-nav .arrow {
+    flex: none;
+    font-size: 26px;
+}
+
+@media (max-width: 899px) {
+    .sheet-nav .btn {
+        flex: 1 1 0;
+        gap: 8px;
+        padding: 6px 14px;
+    }
 }
 
 /* Telemóvel e janelas estreitas */
@@ -2010,6 +2116,20 @@ body.locked {
 
 /* Telemóveis muito estreitos: os três botões da barra cabem sem cortar o texto */
 @media (max-width: 374px) {
+    .sheet-head {
+        gap: 6px;
+    }
+
+    .sheet-right {
+        gap: 6px;
+    }
+
+    .sheet-head .btn:not(.round) {
+        padding: 0 12px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
     .bottom-bar {
         gap: 6px;
     }
