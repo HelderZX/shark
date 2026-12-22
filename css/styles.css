@@ -477,13 +477,18 @@ img {
 }
 
 /* Os desenhos encostam às pontas do ficheiro, por isso a largura é o comprimento. O filtro pinta-os. */
+.scale-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
 .scale img {
     height: auto;
     filter: brightness(0) invert(1);
 }
 
 .scale .person {
-    margin-top: 14px;
     filter: brightness(0) invert(84%) sepia(52%) saturate(900%) hue-rotate(342deg) brightness(103%);
 }
 
@@ -1547,7 +1552,8 @@ a.size-name:hover {
 }
 
 .sizes li.person .size-fig {
-    aspect-ratio: 340 / 66;
+    width: calc(var(--w) * 0.86);
+    aspect-ratio: 0.8;
     background: var(--coral);
 }
 

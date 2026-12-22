@@ -6,6 +6,7 @@ const IUCN = {
     CR: "Criticamente em perigo",
 };
 const PERSON = 1.7; // metros, para a comparação de tamanho
+const PERSON_RATIO = 0.8; // largura / altura de img/pessoa.svg
 const GLOW = ["tubarao-lanterna-anao", "tubarao-charuto", "lixinha-da-fundura"]; // tubarões que produzem luz própria
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -68,7 +69,7 @@ function buildSizes() {
     $("sizes").replaceChildren(
         ...rows.map((s, i) => {
             const li = el("li", s.pessoa ? "person" : "");
-            li.style.setProperty("--w", ((s.tamanho / max) * 100).toFixed(2) + "%");
+            li.style.setProperty("--w", (((s.pessoa ? PERSON * PERSON_RATIO : s.tamanho) / max) * 100).toFixed(2) + "%");
             li.style.setProperty("--i", i);
             const label = s.pessoa ? el("span", "size-name", s.nome) : el("a", "size-name", s.nome);
             if (!s.pessoa) label.href = "#" + s.id;
@@ -465,12 +466,14 @@ function render(shark) {
     $("shark-risk").textContent = IUCN[shark.uicn] ?? "";
     $("shark-risk").className = "iucn-" + shark.uicn;
 
-    // Tubarão e pessoa desenhados à mesma escala: o mais comprido ocupa a largura toda.
-    const top = Math.max(size, PERSON);
+    // Pessoa de pé e tubarão à mesma escala. A linha encolhe nos tubarões pequenos, para a pessoa não ficar enorme.
+    const personWidth = PERSON * PERSON_RATIO;
+    const total = (personWidth + size) * 1.05; // 5% de espaço entre os dois
     $("scale-text").textContent = inPeople(size);
+    $("scale-row").style.maxWidth = total * 85 + "px";
     $("scale-shark").src = shark.desenho.replace("img/sharks/", "img/sharks/cheios/");
-    $("scale-shark").style.width = (size / top) * 100 + "%";
-    $("scale-person").style.width = (PERSON / top) * 100 + "%";
+    $("scale-shark").style.width = (size / total) * 100 + "%";
+    $("scale-person").style.width = (personWidth / total) * 100 + "%";
 
     const drawing = $("shark-drawing");
     drawing.style.setProperty("--src", maskUrl(shark.desenho));
