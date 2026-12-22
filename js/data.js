@@ -605,6 +605,7 @@ const SHARKS = [
         credito: { autor: "Tom Heijnen", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/144321416" },
         curiosidades: [
             "Em Portugal chama-se mangona; noutros sítios, tubarão-tigre-da-areia (Carcharias taurus).",
+            "Não é o tubarão-touro, embora «taurus» queira dizer touro em latim. São espécies de famílias diferentes.",
             "Dentro da mãe, os embriões maiores comem os irmãos mais pequenos. Nascem só duas crias, uma de cada útero.",
             "Engole ar à superfície e guarda-o no estômago para conseguir flutuar parado, sem esforço.",
             "Tem os dentes compridos e finos sempre à vista, mas é calmo com os mergulhadores.",
@@ -700,7 +701,7 @@ const SHARKS = [
             "O tubarão-boca-grande (Megachasma pelagios) só foi descoberto em 1976, quando um ficou preso na âncora flutuante de um navio da Marinha dos EUA, ao largo do Havai.",
             "Conhecem-se só cerca de 300 registos em todo o mundo.",
             "Filtra plâncton com uma boca enorme, que pode ter mais de 1 metro de largura.",
-            "Os lábios são claros. Pensa-se que podem refletir luz e atrair o krill.",
+            "Os lábios são claros. Pensa-se que podem refletir luz e atrair o krill, uns crustáceos minúsculos parecidos com camarões, que ele come.",
             "Faz uma migração todos os dias: de dia desce a cerca de 150 metros, à noite sobe para perto da superfície.",
             "Chega a cerca de 5,5 metros.",
             "Nada devagar e tem o corpo mole.",

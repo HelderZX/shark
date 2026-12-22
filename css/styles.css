@@ -404,11 +404,11 @@ img {
     background: var(--coral);
 }
 
-.pills .iucn-LC { background: #4fd1a5; color: #05261b; }
-.pills .iucn-NT { background: #c6e86b; color: #1f2a00; }
-.pills .iucn-VU { background: #ffd34d; color: #3a2a00; }
-.pills .iucn-EN { background: #ffa04d; color: #3a1600; }
-.pills .iucn-CR { background: #ff6b6b; color: #3a0000; }
+:is(.pills, .risk) .iucn-LC { background: #4fd1a5; color: #05261b; }
+:is(.pills, .risk) .iucn-NT { background: #c6e86b; color: #1f2a00; }
+:is(.pills, .risk) .iucn-VU { background: #ffd34d; color: #3a2a00; }
+:is(.pills, .risk) .iucn-EN { background: #ffa04d; color: #3a1600; }
+:is(.pills, .risk) .iucn-CR { background: #ff6b6b; color: #3a0000; }
 
 .facts {
     display: grid;
@@ -442,39 +442,61 @@ img {
     font-variant-numeric: tabular-nums;
 }
 
-.scale {
-    margin-top: 16px;
-    display: grid;
-    gap: 6px;
+.facts .risk {
+    grid-column: 1 / -1;
 }
 
-.scale .row {
-    display: grid;
-    grid-template-columns: 7.5em minmax(0, 1fr);
-    align-items: center;
-    gap: 10px;
+.facts .risk span {
+    display: inline-block;
+    margin: 4px 0;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 18px;
+}
+
+.facts .risk .source {
+    font: inherit;
     font-size: 14px;
     color: #cfe9f3;
 }
 
-.scale .row span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+.scale {
+    margin: 10px 0;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--glass);
 }
 
-.scale i {
+.scale + .facts {
+    margin-top: 0;
+}
+
+.scale figcaption {
+    margin-bottom: 12px;
+    font: 800 18px/1.2 Archivo, Inter, sans-serif;
+}
+
+/* Os desenhos encostam às pontas do ficheiro, por isso a largura é o comprimento. O filtro pinta-os. */
+.scale-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.scale img {
+    height: auto;
+    filter: brightness(0) invert(1);
+}
+
+.scale .person {
+    filter: brightness(0) invert(84%) sepia(52%) saturate(900%) hue-rotate(342deg) brightness(103%);
+}
+
+.scale small {
     display: block;
-    height: 10px;
-    min-width: 6px;
-    border-radius: 99px;
-    background: #fff;
-    transition: width 0.9s var(--ease-out) 0.15s;
-}
-
-.scale i.person {
-    background: #ffd34d;
-    transition-delay: 0.3s;
+    margin-top: 4px;
+    font-size: 14px;
+    color: #ffe08a;
 }
 
 /* Curiosidades */
@@ -1530,13 +1552,9 @@ a.size-name:hover {
 }
 
 .sizes li.person .size-fig {
-    aspect-ratio: auto;
     width: calc(var(--w) * 0.86);
-    height: 6px;
-    border-radius: 3px;
+    aspect-ratio: 0.8;
     background: var(--coral);
-    -webkit-mask: none;
-    mask: none;
 }
 
 .sizes li.person b {

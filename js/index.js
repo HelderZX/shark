@@ -6,6 +6,7 @@ const IUCN = {
     CR: "Criticamente em perigo",
 };
 const PERSON = 1.7; // metros, para a comparação de tamanho
+const PERSON_RATIO = 0.8; // largura / altura de img/pessoa.svg
 const GLOW = ["tubarao-lanterna-anao", "tubarao-charuto", "lixinha-da-fundura"]; // tubarões que produzem luz própria
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -46,11 +47,12 @@ function nextRandom() {
 
 const creditText = (c) => "Foto: " + c.autor + " · " + c.licenca;
 
-function pillsFor(shark, withHabitat) {
+function pillsFor(shark, inSheet) {
     const pills = [];
     if (shark.portugal) pills.push(["pt", "Visto em Portugal"]);
-    if (shark.uicn) pills.push(["iucn-" + shark.uicn, "UICN: " + IUCN[shark.uicn]]);
-    if (withHabitat) pills.push(["", shark.habitat]);
+    // Na ficha o risco tem um quadro próprio, com a explicação de quem o avalia.
+    if (shark.uicn && !inSheet) pills.push(["iucn-" + shark.uicn, "Risco de extinção: " + IUCN[shark.uicn].toLowerCase()]);
+    if (inSheet) pills.push(["", shark.habitat]);
     return pills.map(([cls, text], i) => {
         const li = el("li", cls, text);
         li.style.setProperty("--i", i);
@@ -67,13 +69,13 @@ function buildSizes() {
     $("sizes").replaceChildren(
         ...rows.map((s, i) => {
             const li = el("li", s.pessoa ? "person" : "");
-            li.style.setProperty("--w", ((s.tamanho / max) * 100).toFixed(2) + "%");
+            li.style.setProperty("--w", (((s.pessoa ? PERSON * PERSON_RATIO : s.tamanho) / max) * 100).toFixed(2) + "%");
             li.style.setProperty("--i", i);
             const label = s.pessoa ? el("span", "size-name", s.nome) : el("a", "size-name", s.nome);
             if (!s.pessoa) label.href = "#" + s.id;
             const lane = el("span", "size-lane");
             const fig = el("i", "size-fig");
-            if (!s.pessoa) fig.style.setProperty("--src", solid(s));
+            fig.style.setProperty("--src", s.pessoa ? maskUrl("img/pessoa.svg") : solid(s));
             lane.append(fig, el("b", "", length(s.tamanho).replace(".", ",")));
             li.append(label, lane);
             return li;
@@ -426,6 +428,20 @@ function countUp(node, to, format, from = 0) {
     requestAnimationFrame(step);
 }
 
+// O comprimento dito em pessoas.
+function inPeople(size) {
+    const r = size / PERSON;
+    if (r < 0.2) return "Cabe na palma da mão";
+    if (r < 0.4) return "Cerca de um terço de uma pessoa";
+    if (r < 0.55) return "Cerca de metade de uma pessoa";
+    if (r < 0.85) return "Menor do que uma pessoa";
+    if (r < 1.15) return "Do tamanho de uma pessoa";
+    if (r < 1.3) return "Um pouco maior do que uma pessoa";
+    if (r < 1.65) return "Vez e meia uma pessoa";
+    const n = r > 5 ? Math.round(r) : Math.round(r * 2) / 2;
+    return "O comprimento de " + Math.floor(n) + " pessoas" + (n % 1 ? " e meia" : "");
+}
+
 function render(shark) {
     current = shark;
     deck = deck.filter((id) => id !== shark.id);
@@ -446,19 +462,18 @@ function render(shark) {
         min.toLocaleString("pt-PT") + "–" + metres(end ? max : Math.round(v / 10) * 10)
     );
 
-    // Barras de tamanho crescem a partir de zero.
-    const top = Math.max(size, PERSON);
-    $("scale-name").textContent = shark.nome;
-    const bars = [
-        [$("scale-shark"), (size / top) * 100],
-        [$("scale-person"), (PERSON / top) * 100],
-    ];
-    for (const [bar] of bars) bar.style.width = "0";
-    requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
-            for (const [bar, w] of bars) bar.style.width = w + "%";
-        })
-    );
+    $("risk").hidden = !shark.uicn;
+    $("shark-risk").textContent = IUCN[shark.uicn] ?? "";
+    $("shark-risk").className = "iucn-" + shark.uicn;
+
+    // Pessoa de pé e tubarão à mesma escala. A linha encolhe nos tubarões pequenos, para a pessoa não ficar enorme.
+    const personWidth = PERSON * PERSON_RATIO;
+    const total = (personWidth + size) * 1.05; // 5% de espaço entre os dois
+    $("scale-text").textContent = inPeople(size);
+    $("scale-row").style.maxWidth = total * 85 + "px";
+    $("scale-shark").src = shark.desenho.replace("img/sharks/", "img/sharks/cheios/");
+    $("scale-shark").style.width = (size / total) * 100 + "%";
+    $("scale-person").style.width = (personWidth / total) * 100 + "%";
 
     const drawing = $("shark-drawing");
     drawing.style.setProperty("--src", maskUrl(shark.desenho));
@@ -527,8 +542,9 @@ function openSheet(shark) {
     returnFocus = document.activeElement;
     sheet.classList.remove("closing");
     document.querySelector(".scrim")?.remove();
-    render(shark);
+    // Mostrar antes de preencher: com a ficha escondida, o browser ignora a volta à primeira curiosidade.
     sheet.hidden = false;
+    render(shark);
     sheet.scrollTop = 0;
     document.body.classList.add("locked");
     $("rail").classList.add("away");
