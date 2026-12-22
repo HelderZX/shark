@@ -683,7 +683,7 @@ const SHARKS = [
         habitat: "Baías e prados marinhos, Américas",
         desenho: "img/sharks/Bonnethead_Shark.svg",
         foto: "img/photos/Bonnethead_Shark.webp",
-        credito: { autor: "Joe Ebel", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/262839874" },
+        credito: { autor: "Valerie Everett", licenca: "CC BY-SA 2.0", fonte: "https://commons.wikimedia.org/wiki/File:Bonnethead_shark.jpg" },
         curiosidades: [
             "O tubarão-cabeça-de-pá (Sphyrna tiburo) é um dos mais pequenos tubarões-martelo: a cabeça é arredondada, em forma de pá.",
             "Foi o primeiro tubarão em que se provou ser omnívoro: digere boa parte das ervas marinhas que come.",
