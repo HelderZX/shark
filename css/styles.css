@@ -1154,14 +1154,12 @@ dialog[open] .all-list li {
     bottom: 7%;
     max-width: 55%;
     padding: 4px 10px;
-    border-radius: 999px;
+    border-radius: 12px;
     background: rgba(3, 26, 40, 0.65);
     color: #dff3fa;
     font-size: 12px;
     text-decoration: none;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.35;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.3s 0.2s;
@@ -1178,11 +1176,9 @@ dialog[open] .all-list li {
 
 .credit {
     display: block;
-    max-width: 52%;
+    max-width: 44%;
     margin: 12px 0 0 6%;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.35;
     font-size: 12px;
     color: #9fd6e8;
     text-decoration: none;

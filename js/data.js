@@ -19,6 +19,7 @@ const SHARKS = [
         habitat: "Mar aberto, águas quentes",
         desenho: "img/sharks/Whale_Shark.svg",
         foto: "img/photos/Whale_Shark.webp",
+        credito: { autor: "Daniel Benák", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/134590116" },
         curiosidades: [
             "O tubarão-baleia (Rhincodon typus) é o maior peixe do mundo: chega a cerca de 18 metros, o comprimento de um autocarro articulado.",
             "Apesar do nome, não é uma baleia. É um tubarão, com esqueleto de cartilagem e guelras.",
@@ -46,6 +47,7 @@ const SHARKS = [
         habitat: "Costa e mar aberto, águas frias",
         desenho: "img/sharks/Basking_Shark.svg",
         foto: "img/photos/Basking_Shark.webp",
+        credito: { autor: "Fábio Olmos", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/46483289" },
         curiosidades: [
             "O tubarão-frade (Cetorhinus maximus) é o segundo maior peixe do mundo, logo a seguir ao tubarão-baleia: chega a cerca de 10 metros.",
             "Come plâncton. Nada de boca aberta e pode filtrar perto de 2000 toneladas de água por hora.",
@@ -73,6 +75,7 @@ const SHARKS = [
         habitat: "Mar aberto",
         desenho: "img/sharks/Mako_Shark.svg",
         foto: "img/photos/Mako_Shark.webp",
+        credito: { autor: "Fábio Olmos", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/47062579" },
         curiosidades: [
             "O anequim, também chamado tubarão-mako (Isurus oxyrinchus), tem fama de ser o tubarão mais rápido. Costuma ler-se que passa os 70 km/h, mas isso nunca foi medido: com sensores, o recorde ronda os 18 km/h em arranques curtos.",
             "Há duas espécies de mako: o anequim e o mako-de-barbatana-longa (Isurus paucus), que tem as barbatanas peitorais mais compridas.",
@@ -100,6 +103,7 @@ const SHARKS = [
         habitat: "Costa e mar aberto",
         desenho: "img/sharks/Common_Thresher_Shark.svg",
         foto: "img/photos/Common_Thresher_Shark.webp",
+        credito: { autor: "arapp5", licenca: "CC BY-NC", fonte: "https://www.inaturalist.org/observations/99462844" },
         curiosidades: [
             "No tubarão-raposo (Alopias vulpinus), a metade de cima da barbatana da cauda pode ser tão comprida como o resto do corpo.",
             "Usa a cauda como um chicote: os tubarões-raposo já foram filmados a dar chicotadas em cardumes, atordoando vários peixes de uma vez.",
@@ -128,6 +132,7 @@ const SHARKS = [
         habitat: "Costa, estuários e rios",
         desenho: "img/sharks/Bull_Shark.svg",
         foto: "img/photos/Bull_Shark.webp",
+        credito: { autor: "Ewout Knoester", licenca: "CC BY-SA", fonte: "https://www.inaturalist.org/observations/100783513" },
         curiosidades: [
             "O tubarão-touro (Carcharhinus leucas) vive no mar e em água doce: já foi visto no rio Amazonas, no Peru, a cerca de 4000 km do mar.",
             "Não é o único tubarão que entra em água doce (os tubarões-de-rio também o fazem), mas é o que vai mais longe e com mais frequência.",
@@ -156,6 +161,7 @@ const SHARKS = [
         habitat: "Costa e mar aberto, águas quentes",
         desenho: "img/sharks/Tiger_Shark.svg",
         foto: "img/photos/Tiger_Shark.webp",
+        credito: { autor: "cello caruso-turiello", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/384058820" },
         curiosidades: [
             "As riscas escuras que dão o nome ao tubarão-tigre (Galeocerdo cuvier) são fortes nos juvenis e vão desaparecendo com a idade.",
             "Os adultos medem normalmente 3 a 4,5 metros, e há registos de mais de 5.",
@@ -211,6 +217,7 @@ const SHARKS = [
         habitat: "Mar aberto, águas quentes",
         desenho: "img/sharks/Oceanic_White_Tip_Shark.svg",
         foto: "img/photos/Oceanic_White_Tip_Shark.webp",
+        credito: { autor: "Daniel Benák", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/190719735" },
         curiosidades: [
             "O tubarão-de-pontas-brancas-oceânico (Carcharhinus longimanus) tem barbatanas peitorais compridas e largas, com as pontas brancas que lhe dão o nome.",
             "Vive em mar aberto, longe da costa, em águas tropicais e subtropicais de todo o mundo.",
@@ -238,6 +245,7 @@ const SHARKS = [
         habitat: "Mar aberto",
         desenho: "img/sharks/Blue_Shark.svg",
         foto: "img/photos/Blue_Shark.webp",
+        credito: { autor: "Aiken Lau", licenca: "CC0", fonte: "https://www.inaturalist.org/observations/295177147" },
         curiosidades: [
             "Em Portugal chama-se tintureira; noutros países, tubarão-azul (Prionace glauca), pela cor azul-intensa do dorso.",
             "Tem o corpo esguio, o focinho comprido e barbatanas peitorais longas. Chega a cerca de 3,8 metros.",
@@ -265,6 +273,7 @@ const SHARKS = [
         habitat: "Costa e recifes, águas quentes",
         desenho: "img/sharks/Great_Hammerhead_Shark.svg",
         foto: "img/photos/Great_Hammerhead_Shark.webp",
+        credito: { autor: "Dan Schofield", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/262738557" },
         curiosidades: [
             "O tubarão-martelo-gigante (Sphyrna mokarran) é o maior dos tubarões-martelo: chega a cerca de 6 metros.",
             "A cabeça em forma de martelo chama-se cefalofólio. Afasta os olhos um do outro e dá-lhe uma visão quase em toda a volta.",
@@ -292,6 +301,7 @@ const SHARKS = [
         habitat: "Recifes e fundos costeiros",
         desenho: "img/sharks/Nurse_Shark.svg",
         foto: "img/photos/Nurse_Shark.webp",
+        credito: { autor: "R Vasconcellos", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/214866152" },
         curiosidades: [
             "O tubarão-lixa (Ginglymostoma cirratum) tem este nome por causa da pele áspera. Em inglês chama-se «nurse shark», e a origem desse nome não é clara.",
             "Passa o dia a descansar no fundo, muitas vezes em grupos, amontoados em grutas e fendas.",
@@ -318,6 +328,7 @@ const SHARKS = [
         habitat: "Recifes de coral",
         desenho: "img/sharks/Blacktip_Reef_Shark.svg",
         foto: "img/photos/Blacktip_Reef_Shark.webp",
+        credito: { autor: "Pauline Walsh Jacobson", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/173010713" },
         curiosidades: [
             "O tubarão-de-pontas-negras-do-recife (Carcharhinus melanopterus) tem pontas negras em todas as barbatanas. A dorsal vê-se muitas vezes fora de água, em lagoas pouco fundas.",
             "É pequeno para um tubarão: raramente passa de 1,6 metros.",
@@ -344,6 +355,7 @@ const SHARKS = [
         habitat: "Recifes e fundos baixos",
         desenho: "img/sharks/Brownbanded_Bambo_Shark.svg",
         foto: "img/photos/Brownbanded_Bambo_Shark.webp",
+        credito: { autor: "Piotr Lukasik", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/258110862" },
         curiosidades: [
             "O tubarão-bambu-de-bandas (Chiloscyllium punctatum) é pequeno: chega a cerca de 1 metro.",
             "Os juvenis têm bandas escuras bem marcadas, que desbotam com a idade. Os adultos ficam castanho-claros.",
@@ -369,6 +381,7 @@ const SHARKS = [
         habitat: "Costa, mangais e recifes",
         desenho: "img/sharks/Lemon_Shark.svg",
         foto: "img/photos/Lemon_Shark.webp",
+        credito: { autor: "Rachel Crane", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/166445891" },
         curiosidades: [
             "O tubarão-limão (Negaprion brevirostris) deve o nome à cor castanho-amarelada, que se confunde com a areia do fundo.",
             "Chega a cerca de 3 metros.",
@@ -395,6 +408,7 @@ const SHARKS = [
         habitat: "Mar profundo",
         desenho: "img/sharks/Blunt_Nose_Sixgill_Shark.svg",
         foto: "img/photos/Blunt_Nose_Sixgill_Shark.webp",
+        credito: { autor: "Alicia Christman", licenca: "CC BY", fonte: "https://www.inaturalist.org/observations/392660910" },
         curiosidades: [
             "O albafar (Hexanchus griseus) chama-se em inglês «bluntnose sixgill»: seis guelras e focinho rombo.",
             "Tem seis pares de fendas nas guelras, quando a maioria dos tubarões tem cinco.",
@@ -422,6 +436,7 @@ const SHARKS = [
         habitat: "Mar aberto, profundezas",
         desenho: "img/sharks/Cookiecutter_Shark.svg",
         foto: "img/photos/Cookiecutter_Shark.webp",
+        credito: { autor: "NOAA Observer Project", licenca: "domínio público", fonte: "https://www.inaturalist.org/photos/104243823" },
         curiosidades: [
             "O tubarão-charuto (Isistius brasiliensis) tem este nome pela forma do corpo. Em inglês chama-se «cookiecutter», o cortador de bolachas, pelas mordidas que deixa.",
             "Morde animais muito maiores do que ele, como atuns, espadartes, golfinhos e baleias, e arranca-lhes um disco de carne quase perfeito.",
@@ -448,6 +463,7 @@ const SHARKS = [
         habitat: "Fundo, mar das Caraíbas",
         desenho: "img/sharks/Owarf_Lantern_Shark.svg",
         foto: "img/photos/Owarf_Lantern_Shark.webp",
+        credito: { autor: "Chip Clark, Smithsonian", licenca: "domínio público", fonte: "https://www.inaturalist.org/photos/95279853" },
         curiosidades: [
             "O tubarão-lanterna-anão (Etmopterus perryi) é um dos tubarões mais pequenos do mundo: mede cerca de 20 centímetros e cabe na palma da mão.",
             "Tem órgãos que produzem luz, chamados fotóforos, no ventre e nos flancos.",
@@ -473,6 +489,7 @@ const SHARKS = [
         habitat: "Fundo, costa sul da Austrália",
         desenho: "img/sharks/Longnose_Saw_Shark.svg",
         foto: "img/photos/Longnose_Saw_Shark.webp",
+        credito: { autor: "Snow Dennis", licenca: "CC BY-NC", fonte: "https://www.inaturalist.org/observations/261211872" },
         curiosidades: [
             "O tubarão-serra-de-focinho-longo (Pristiophorus cirratus) tem o focinho em forma de lâmina, com dentes dos dois lados, como uma serra.",
             "A meio da serra tem dois barbilhos compridos, que arrasta pelo fundo para sentir as presas enterradas.",
