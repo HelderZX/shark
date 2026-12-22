@@ -449,6 +449,10 @@ function render(shark) {
 
     $("shark-name").textContent = shark.nome;
     $("shark-sci").textContent = shark.cientifico;
+    const names = [["No Brasil", shark.brasil.join(", ")], ["Em inglês", shark.ingles]].filter(([, text]) => text);
+    $("shark-names").replaceChildren(...names.flatMap(([where, text]) => [el("dt", "", where), el("dd", "", text)]));
+    $("shark-note").textContent = shark.avisoNome ?? "";
+    $("shark-note").hidden = !shark.avisoNome;
     $("shark-pills").replaceChildren(...pillsFor(shark, true));
     $("sheet-depth").textContent = "Cerca de " + metres(shark.mergulho) + " de profundidade";
 
@@ -757,8 +761,14 @@ function filterList() {
     let count = 0;
     for (const a of $("all-list").querySelectorAll("a")) {
         const shark = byId[a.dataset.id];
-        const name = plain(shark.nome + " " + shark.cientifico);
-        const ok = words.every((w) => name.includes(w)) && active.every((f) => f(shark));
+        const matches = (name) => words.every((w) => plain(name).includes(w));
+        const here = matches(shark.nome + " " + shark.cientifico);
+        const brazil = shark.brasil.find(matches);
+        const english = matches(shark.ingles);
+        // Encontrado por outro nome: diz qual, senão o resultado parece um engano.
+        const other = here ? "" : brazil ? "No Brasil: " + brazil : english ? "Em inglês: " + shark.ingles : "";
+        a.querySelector("small").textContent = other || "cerca de " + metres(shark.mergulho);
+        const ok = (here || other) && active.every((f) => f(shark));
         a.parentElement.hidden = !ok;
         if (ok) count++;
     }
